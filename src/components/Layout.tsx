@@ -63,9 +63,7 @@ export default function Layout() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 lg:h-20">
             <Link to="/" className="flex items-center gap-3 shrink-0">
-              <div className="w-10 h-10 bg-[hsl(var(--tr-accent))] rounded flex items-center justify-center">
-                <span className="text-white font-heading font-bold text-xl">ТР</span>
-              </div>
+              <img src="/logo.png" alt="Техреалит" className="w-11 h-11 rounded-full object-cover" />
               <div className="leading-tight">
                 <div className="font-heading font-bold text-lg tracking-tight text-[hsl(var(--tr-dark))]">ТЕХРЕАЛИТ</div>
                 <div className="text-[10px] uppercase tracking-widest text-[hsl(var(--tr-gray))]">Фасадные системы</div>
@@ -156,9 +154,7 @@ export default function Layout() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div>
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-[hsl(var(--tr-accent))] rounded flex items-center justify-center">
-                  <span className="text-white font-heading font-bold text-xl">ТР</span>
-                </div>
+                <img src="/logo.png" alt="Техреалит" className="w-11 h-11 rounded-full object-cover" />
                 <div>
                   <div className="font-heading font-bold text-lg">ТЕХРЕАЛИТ</div>
                   <div className="text-[10px] uppercase tracking-widest text-white/60">Фасадные системы</div>

@@ -1,4 +1,3 @@
-import ArticleSection from '../components/ArticleSection';
 import { siteData } from '../data/content';
 
 export default function Profnastil() {
@@ -55,7 +54,6 @@ export default function Profnastil() {
             ))}
           </div>
         </section>
-              <ArticleSection id="profnastil" />
       </div>
     </>
   );

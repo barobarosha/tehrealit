@@ -1,47 +1,123 @@
-import ArticleSection from '../components/ArticleSection';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Calculator, Check, Send, FileText, User, Phone, MessageCircle } from 'lucide-react';
+import { Check, Send, FileText, Image as ImageIcon, ChevronDown } from 'lucide-react';
 import { siteData } from '../data/content';
 
-const priceMap: Record<string, Record<string, number>> = {
-  'open': { '0.7': 549, '1.0': 830, '1.2': 940 },
-  'closed': { '1.0': 990, '1.2': 1140 },
+type CatalogCard = {
+  id: string;
+  name: string;
+  price: string;
+  image: string;
+  thicknesses: string[];
+  sizeLabel: string;
+  sizes: string[];
 };
 
-export default function FasadnyeKassety() {
-  const [calc, setCalc] = useState({
-    area: '',
-    type: 'open',
-    thickness: '0.7',
-    options: [] as string[],
-    tz: 'no',
-    showForm: false,
-  });
+function CassetteCard({ card, onOrder }: { card: CatalogCard; onOrder: () => void }) {
+  const [thickness, setThickness] = useState(card.thicknesses[0]);
+  const [size, setSize] = useState(card.sizes[0]);
+  const [detailsOpen, setDetailsOpen] = useState(false);
 
-  const [formData, setFormData] = useState({
-    name: '',
-    channel: 'phone',
-    phone: '',
-    agree: false,
+  return (
+    <div className="bg-white flex flex-col">
+      {/* Image */}
+      <div className="bg-[#f5f5f5] aspect-square flex items-center justify-center mb-4">
+        <div className="text-center text-[hsl(var(--muted-foreground))]">
+          <ImageIcon size={40} className="mx-auto mb-2 opacity-40" />
+          <span className="text-xs">[ФОТО: {card.image}]</span>
+        </div>
+      </div>
+
+      {/* Name */}
+      <h3 className="font-bold text-base leading-snug mb-2 min-h-[3.5rem]">{card.name}</h3>
+
+      {/* Price */}
+      <div className="font-heading font-bold text-2xl text-[hsl(var(--tr-accent))] mb-1">{card.price}</div>
+      <div className="text-sm text-[hsl(var(--tr-accent))] mb-4">Изготавливаем любого цвета по RAL</div>
+
+      {/* Thickness chips */}
+      <div className="mb-3">
+        <div className="text-sm mb-2">Толщина металла, мм</div>
+        <div className="flex flex-wrap gap-1.5">
+          {card.thicknesses.map((t) => (
+            <button
+              key={t}
+              onClick={() => setThickness(t)}
+              className={`px-3 py-1.5 rounded text-sm font-medium transition-colors ${
+                thickness === t
+                  ? 'bg-[hsl(var(--tr-accent))] text-white'
+                  : 'bg-white border border-[hsl(var(--border))] hover:border-[hsl(var(--tr-accent))]'
+              }`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Size chips */}
+      <div className="mb-5">
+        <div className="text-sm mb-2">{card.sizeLabel}</div>
+        <div className="flex flex-wrap gap-1.5">
+          {card.sizes.map((s) => (
+            <button
+              key={s}
+              onClick={() => setSize(s)}
+              className={`px-3 py-1.5 rounded text-sm transition-colors ${
+                size === s
+                  ? 'bg-[hsl(var(--tr-accent))] text-white'
+                  : 'bg-white border border-[hsl(var(--border))] hover:border-[hsl(var(--tr-accent))]'
+              }`}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Details (expandable) */}
+      {detailsOpen && (
+        <div className="text-sm text-[hsl(var(--muted-foreground))] border-t border-[hsl(var(--border))] pt-3 mb-4">
+          Материал — оцинкованная сталь, толщина {thickness} мм, размер {size}. Порошковая окраска
+          в любой цвет по каталогу RAL. Срок изготовления — от 5 рабочих дней. Действует система
+          скидок при объёмах от 100 м².
+        </div>
+      )}
+
+      {/* Buttons */}
+      <div className="mt-auto flex gap-2">
+        <button
+          onClick={() => setDetailsOpen(!detailsOpen)}
+          className="flex-1 bg-[hsl(var(--tr-accent))] text-white py-2.5 text-sm font-semibold tracking-wide hover:bg-[hsl(var(--tr-accent))]/90 transition-colors"
+        >
+          ПОДРОБНЕЕ
+        </button>
+        <button
+          onClick={onOrder}
+          className="flex-1 bg-[#1a1a1a] text-white py-2.5 text-sm font-semibold tracking-wide hover:bg-black transition-colors"
+        >
+          ЗАКАЗАТЬ
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export default function FasadnyeKassety() {
+  const fk = siteData.fasadnyeKassety;
+
+  // Calculator state
+  const [calc, setCalc] = useState({
+    tz: 'no',
+    area: '',
+    mounting: 'open',
+    thickness: '0,5',
+    coating: 'Порошковое покрытие',
+    install: 'yes',
   });
   const [sent, setSent] = useState(false);
 
-  const calcPrice = () => {
-    const area = parseFloat(calc.area) || 0;
-    if (area <= 0) return 0;
-    let base = priceMap[calc.type][calc.thickness] || 0;
-    let total = base * area;
-    siteData.fasadnyeKassety.options.forEach((opt) => {
-      if (calc.options.includes(opt.name)) total += opt.price * area;
-    });
-    return Math.round(total);
-  };
-
-  const calcPerMeter = () => {
-    const area = parseFloat(calc.area) || 0;
-    if (area <= 0) return 0;
-    return Math.round(calcPrice() / area);
+  const scrollToCalc = () => {
+    document.getElementById('calc')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -50,340 +126,192 @@ export default function FasadnyeKassety() {
     if (window.ym) window.ym(Number(window.YANDEX_METRIKA_ID), 'reachGoal', 'quote_submit');
   };
 
-  const area = parseFloat(calc.area) || 0;
-  const totalPrice = calcPrice();
-  const perMeter = calcPerMeter();
+  const toggleBtn = (active: boolean) =>
+    `flex-1 py-3 text-sm font-semibold tracking-wide transition-colors ${
+      active ? 'bg-[hsl(var(--tr-accent))] text-white' : 'bg-white text-[hsl(var(--foreground))] hover:bg-[hsl(var(--muted))]'
+    }`;
+
+  const darkSelect =
+    'w-full appearance-none bg-[#1a1a1a] text-white px-4 py-3 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--tr-accent))]/40 cursor-pointer';
 
   return (
     <>
-      {/* Header */}
-      <div className="bg-[hsl(var(--tr-dark))] text-white py-12 lg:py-20">
+      {/* Page header */}
+      <div className="bg-[hsl(var(--tr-dark))] text-white py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="font-heading font-bold text-3xl lg:text-5xl mb-4">{siteData.fasadnyeKassety.title}</h1>
-          <p className="text-white/70 max-w-3xl text-lg leading-relaxed whitespace-pre-line">
-            {siteData.fasadnyeKassety.intro}
-          </p>
+          <h1 className="font-heading font-bold text-3xl lg:text-5xl mb-4">{fk.title}</h1>
+          <p className="text-white/70 max-w-3xl text-base leading-relaxed whitespace-pre-line">{fk.intro}</p>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-16">
-        {/* Types & Prices */}
-        <section>
-          <h2 className="font-heading font-bold text-2xl mb-8">Виды кассет и цены</h2>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {siteData.fasadnyeKassety.types.map((t) => (
-              <div key={t.name} className="bg-white border border-[hsl(var(--border))] rounded-lg p-6">
-                <h3 className="font-heading font-semibold text-xl mb-2">{t.name}</h3>
-                <p className="text-[hsl(var(--muted-foreground))] mb-4">{t.description}</p>
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-[hsl(var(--border))]">
-                      <th className="text-left py-2 font-medium">Толщина</th>
-                      <th className="text-right py-2 font-medium">Цена с покраской</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {t.prices.map((p) => (
-                      <tr key={p.thickness} className="border-b border-[hsl(var(--border))]/50">
-                        <td className="py-2">{p.thickness}</td>
-                        <td className="py-2 text-right font-semibold">{p.price}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ))}
-          </div>
-          <div className="mt-6 p-4 bg-[hsl(var(--tr-accent))]/5 border border-[hsl(var(--tr-accent))]/20 rounded-lg">
-            <p className="font-medium text-[hsl(var(--tr-accent))]">
-              {siteData.fasadnyeKassety.turnkey.label}: <span className="font-bold">{siteData.fasadnyeKassety.turnkey.price}</span>
-            </p>
-          </div>
-        </section>
+      {/* Catalog */}
+      <div className="bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+          <h2 className="font-heading font-bold text-3xl lg:text-4xl text-center mb-14">{fk.catalogTitle}</h2>
 
-        {/* Unified Calculator */}
-        <section className="bg-white border border-[hsl(var(--border))] rounded-lg p-6 lg:p-8">
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 bg-[hsl(var(--tr-accent))]/10 rounded-lg flex items-center justify-center">
-              <Calculator size={20} className="text-[hsl(var(--tr-accent))]" />
-            </div>
-            <h2 className="font-heading font-bold text-2xl">Калькулятор стоимости</h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-            {/* Left: Parameters */}
-            <div className="lg:col-span-3 space-y-5">
-              <div>
-                <label className="block text-sm font-medium mb-1.5">Площадь фасада, м²</label>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.1"
-                  value={calc.area}
-                  onChange={(e) => setCalc({ ...calc, area: e.target.value })}
-                  placeholder="Например: 150"
-                  className="w-full px-4 py-2.5 border border-[hsl(var(--border))] rounded focus:outline-none focus:ring-2 focus:ring-[hsl(var(--tr-accent))]/30"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-1.5">Тип кассет</label>
-                <div className="flex gap-2">
-                  {[
-                    { value: 'open', label: 'Открытого типа' },
-                    { value: 'closed', label: 'Закрытого типа' },
-                  ].map((t) => (
-                    <button
-                      key={t.value}
-                      onClick={() => setCalc({ ...calc, type: t.value, thickness: t.value === 'open' ? '0.7' : '1.0' })}
-                      className={`flex-1 px-4 py-2.5 rounded border text-sm font-medium transition-colors ${
-                        calc.type === t.value
-                          ? 'bg-[hsl(var(--tr-accent))] text-white border-[hsl(var(--tr-accent))]'
-                          : 'bg-white text-[hsl(var(--foreground))] border-[hsl(var(--border))] hover:border-[hsl(var(--tr-accent))]'
-                      }`}
-                    >
-                      {t.label}
-                    </button>
+          <div className="space-y-16">
+            {fk.catalogSections.map((section) => (
+              <section key={section.id}>
+                <h3 className="font-heading font-bold text-2xl lg:text-3xl text-center uppercase mb-10">
+                  {section.title}{' '}
+                  <span className="text-[hsl(var(--tr-accent))]">{section.titleAccent}</span>
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+                  {section.cards.map((card) => (
+                    <CassetteCard key={card.id} card={card} onOrder={scrollToCalc} />
                   ))}
                 </div>
-              </div>
+              </section>
+            ))}
+          </div>
+        </div>
+      </div>
 
-              <div>
-                <label className="block text-sm font-medium mb-1.5">Толщина металла</label>
-                <select
-                  value={calc.thickness}
-                  onChange={(e) => setCalc({ ...calc, thickness: e.target.value })}
-                  className="w-full px-4 py-2.5 border border-[hsl(var(--border))] rounded focus:outline-none focus:ring-2 focus:ring-[hsl(var(--tr-accent))]/30 bg-white"
-                >
-                  {calc.type === 'open' ? (
-                    <>
-                      <option value="0.7">0,7 мм</option>
-                      <option value="1.0">1,0 мм</option>
-                      <option value="1.2">1,2 мм</option>
-                    </>
-                  ) : (
-                    <>
-                      <option value="1.0">1,0 мм</option>
-                      <option value="1.2">1,2 мм</option>
-                    </>
+      {/* Calculator */}
+      <div id="calc" className="bg-[#f5f5f5] scroll-mt-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+          <div className="max-w-3xl mx-auto bg-white p-6 lg:p-10">
+            <h2 className="font-heading font-bold text-2xl lg:text-3xl mb-8 flex items-center gap-3">
+              <span className="w-10 h-10 bg-[hsl(var(--tr-accent))]/10 rounded flex items-center justify-center shrink-0">
+                <Send size={18} className="text-[hsl(var(--tr-accent))]" />
+              </span>
+              Калькулятор-заявка
+            </h2>
+
+            {sent ? (
+              <div className="text-center py-10">
+                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Check size={32} className="text-green-600" />
+                </div>
+                <h3 className="font-heading font-semibold text-xl mb-2">Заявка отправлена</h3>
+                <p className="text-[hsl(var(--muted-foreground))]">
+                  Мы свяжемся с вами и подготовим точный расчёт в течение рабочего дня
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-6">
+                {/* TZ toggle */}
+                <div>
+                  <div className="flex border border-[hsl(var(--border))]">
+                    <button type="button" onClick={() => setCalc({ ...calc, tz: 'no' })} className={toggleBtn(calc.tz === 'no')}>
+                      НЕТ ТЗ
+                    </button>
+                    <button type="button" onClick={() => setCalc({ ...calc, tz: 'yes' })} className={toggleBtn(calc.tz === 'yes')}>
+                      ЕСТЬ ТЗ
+                    </button>
+                  </div>
+                  {calc.tz === 'yes' && (
+                    <label className="mt-3 border-2 border-dashed border-[hsl(var(--border))] p-6 text-center hover:border-[hsl(var(--tr-accent))]/40 transition-colors cursor-pointer flex flex-col items-center gap-2">
+                      <FileText size={22} className="text-[hsl(var(--muted-foreground))]" />
+                      <span className="text-sm text-[hsl(var(--muted-foreground))]">Загрузите файл или перетащите сюда</span>
+                      <input type="file" className="hidden" />
+                    </label>
                   )}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">Дополнительные опции</label>
-                <div className="space-y-2">
-                  {siteData.fasadnyeKassety.options.map((opt) => (
-                    <label key={opt.name} className="flex items-center gap-3 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={calc.options.includes(opt.name)}
-                        onChange={(e) => {
-                          const next = e.target.checked
-                            ? [...calc.options, opt.name]
-                            : calc.options.filter((o) => o !== opt.name);
-                          setCalc({ ...calc, options: next });
-                        }}
-                        className="w-4 h-4 accent-[hsl(var(--tr-accent))]"
-                      />
-                      <span className="text-sm">{opt.name} (+{opt.price} ₽/{opt.unit})</span>
-                    </label>
-                  ))}
                 </div>
-              </div>
 
-              <div>
-                <label className="block text-sm font-medium mb-1.5">У вас есть техническое задание?</label>
-                <div className="flex gap-2">
-                  {['no', 'yes'].map((v) => (
-                    <button
-                      key={v}
-                      onClick={() => setCalc({ ...calc, tz: v })}
-                      className={`flex-1 px-4 py-2.5 rounded border text-sm font-medium transition-colors ${
-                        calc.tz === v
-                          ? 'bg-[hsl(var(--tr-accent))] text-white border-[hsl(var(--tr-accent))]'
-                          : 'bg-white text-[hsl(var(--foreground))] border-[hsl(var(--border))] hover:border-[hsl(var(--tr-accent))]'
-                      }`}
+                {/* Area */}
+                <div>
+                  <label className="block text-sm mb-2">Площадь фасада, м²</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.1"
+                    required
+                    value={calc.area}
+                    onChange={(e) => setCalc({ ...calc, area: e.target.value })}
+                    placeholder="Например: 150"
+                    className="w-full bg-[#1a1a1a] text-white placeholder-white/40 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(var(--tr-accent))]/40"
+                  />
+                </div>
+
+                {/* Mounting type */}
+                <div>
+                  <label className="block text-sm mb-2">Тип крепления</label>
+                  <div className="relative">
+                    <select
+                      value={calc.mounting}
+                      onChange={(e) => setCalc({ ...calc, mounting: e.target.value })}
+                      className={darkSelect}
                     >
-                      {v === 'no' ? 'НЕТ ТЗ' : 'ЕСТЬ ТЗ'}
+                      <option value="open">Открытого типа</option>
+                      <option value="closed">Закрытого типа</option>
+                    </select>
+                    <ChevronDown size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/60 pointer-events-none" />
+                  </div>
+                </div>
+
+                {/* Thickness */}
+                <div>
+                  <label className="block text-sm mb-2">Толщина металла</label>
+                  <div className="relative">
+                    <select
+                      value={calc.thickness}
+                      onChange={(e) => setCalc({ ...calc, thickness: e.target.value })}
+                      className={darkSelect}
+                    >
+                      <option value="0,5">0,5 мм</option>
+                      <option value="0,7">0,7 мм</option>
+                      <option value="1,0">1,0 мм</option>
+                      <option value="1,2">1,2 мм</option>
+                    </select>
+                    <ChevronDown size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/60 pointer-events-none" />
+                  </div>
+                </div>
+
+                {/* Coating */}
+                <div>
+                  <label className="block text-sm mb-2">Покрытие</label>
+                  <div className="relative">
+                    <select
+                      value={calc.coating}
+                      onChange={(e) => setCalc({ ...calc, coating: e.target.value })}
+                      className={darkSelect}
+                    >
+                      <option>Порошковое покрытие</option>
+                      <option>Полиэстер (глянец)</option>
+                      <option>Матовое покрытие</option>
+                      <option>Под заказ по каталогу RAL</option>
+                    </select>
+                    <ChevronDown size={16} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/60 pointer-events-none" />
+                  </div>
+                </div>
+
+                {/* Install toggle */}
+                <div>
+                  <label className="block text-sm mb-2">Требуется монтаж</label>
+                  <div className="flex border border-[hsl(var(--border))]">
+                    <button type="button" onClick={() => setCalc({ ...calc, install: 'yes' })} className={toggleBtn(calc.install === 'yes')}>
+                      Да
                     </button>
-                  ))}
-                </div>
-                {calc.tz === 'yes' && (
-                  <div className="mt-3 border-2 border-dashed border-[hsl(var(--border))] rounded-lg p-6 text-center hover:border-[hsl(var(--tr-accent))]/40 transition-colors cursor-pointer">
-                    <FileText size={24} className="mx-auto mb-2 text-[hsl(var(--muted-foreground))]" />
-                    <p className="text-sm text-[hsl(var(--muted-foreground))]">Загрузите файл или перетащите сюда</p>
-                    <input type="file" className="hidden" />
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Right: Result */}
-            <div className="lg:col-span-2">
-              <div className="bg-[hsl(var(--muted))] rounded-lg p-6 h-full flex flex-col">
-                <div className="text-sm text-[hsl(var(--muted-foreground))] mb-2">Предварительная стоимость материалов</div>
-                <div className="font-heading font-bold text-4xl text-[hsl(var(--tr-accent))] mb-2">
-                  {totalPrice.toLocaleString('ru-RU')} ₽
-                </div>
-                {area > 0 && (
-                  <div className="text-sm text-[hsl(var(--muted-foreground))] mb-6">
-                    ≈ {perMeter.toLocaleString('ru-RU')} ₽/м²
-                  </div>
-                )}
-
-                {/* Calculation summary */}
-                {area > 0 && (
-                  <div className="space-y-2 mb-6 text-sm">
-                    <div className="flex justify-between py-1 border-b border-[hsl(var(--border))]/50">
-                      <span className="text-[hsl(var(--muted-foreground))]">Площадь</span>
-                      <span>{area} м²</span>
-                    </div>
-                    <div className="flex justify-between py-1 border-b border-[hsl(var(--border))]/50">
-                      <span className="text-[hsl(var(--muted-foreground))]">Тип</span>
-                      <span>{calc.type === 'open' ? 'Открытый' : 'Закрытый'}</span>
-                    </div>
-                    <div className="flex justify-between py-1 border-b border-[hsl(var(--border))]/50">
-                      <span className="text-[hsl(var(--muted-foreground))]">Толщина</span>
-                      <span>{calc.thickness} мм</span>
-                    </div>
-                    {calc.options.length > 0 && (
-                      <div className="flex justify-between py-1 border-b border-[hsl(var(--border))]/50">
-                        <span className="text-[hsl(var(--muted-foreground))]">Опции</span>
-                        <span>{calc.options.length} шт.</span>
-                      </div>
-                    )}
-                    <div className="flex justify-between py-1">
-                      <span className="text-[hsl(var(--muted-foreground))]">ТЗ</span>
-                      <span>{calc.tz === 'yes' ? 'Прикреплено' : 'Нет'}</span>
-                    </div>
-                  </div>
-                )}
-
-                <div className="mt-auto space-y-3">
-                  <button
-                    onClick={() => setCalc({ ...calc, showForm: true })}
-                    disabled={area <= 0}
-                    className="w-full inline-flex items-center justify-center gap-2 bg-[hsl(var(--tr-accent))] text-white px-6 py-3 font-semibold rounded hover:bg-[hsl(var(--tr-accent))]/90 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-                  >
-                    <Send size={18} />
-                    Отправить заявку с расчётом
-                  </button>
-                  <div className="text-xs text-center text-[hsl(var(--muted-foreground))]">
-                    Мы перезвоним и уточним детали
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Contact Form (appears when button clicked) */}
-          {calc.showForm && (
-            <div className="mt-8 pt-8 border-t border-[hsl(var(--border))]">
-              {sent ? (
-                <div className="text-center py-8">
-                  <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Check size={32} className="text-green-600" />
-                  </div>
-                  <h3 className="font-heading font-semibold text-xl mb-2">Заявка отправлена</h3>
-                  <p className="text-[hsl(var(--muted-foreground))]">Мы свяжемся с вами в ближайшее время</p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="max-w-xl">
-                  <h3 className="font-heading font-semibold text-lg mb-5 flex items-center gap-2">
-                    <User size={20} className="text-[hsl(var(--tr-accent))]" />
-                    Укажите контакты для связи
-                  </h3>
-                  <div className="space-y-4">
-                    <div>
-                      <label className="block text-sm font-medium mb-1.5">Ваше имя</label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder="Иван"
-                        className="w-full px-4 py-2.5 border border-[hsl(var(--border))] rounded focus:outline-none focus:ring-2 focus:ring-[hsl(var(--tr-accent))]/30"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium mb-2">Способ связи</label>
-                      <div className="flex gap-2">
-                        {[
-                          { value: 'phone', label: 'Телефон', icon: Phone },
-                          { value: 'telegram', label: 'Telegram', icon: MessageCircle },
-                          { value: 'whatsapp', label: 'WhatsApp', icon: MessageCircle },
-                        ].map((c) => (
-                          <button
-                            key={c.value}
-                            type="button"
-                            onClick={() => setFormData({ ...formData, channel: c.value })}
-                            className={`flex-1 px-3 py-2 rounded border text-sm font-medium transition-colors flex items-center justify-center gap-1.5 ${
-                              formData.channel === c.value
-                                ? 'bg-[hsl(var(--tr-accent))] text-white border-[hsl(var(--tr-accent))]'
-                                : 'bg-white text-[hsl(var(--foreground))] border-[hsl(var(--border))] hover:border-[hsl(var(--tr-accent))]'
-                            }`}
-                          >
-                            <c.icon size={14} />
-                            {c.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-sm font-medium mb-1.5">Телефон</label>
-                      <input
-                        type="tel"
-                        required
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+7 (000) 000-00-00"
-                        className="w-full px-4 py-2.5 border border-[hsl(var(--border))] rounded focus:outline-none focus:ring-2 focus:ring-[hsl(var(--tr-accent))]/30"
-                      />
-                    </div>
-
-                    <label className="flex items-start gap-3 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        required
-                        checked={formData.agree}
-                        onChange={(e) => setFormData({ ...formData, agree: e.target.checked })}
-                        className="mt-1 w-4 h-4 accent-[hsl(var(--tr-accent))]"
-                      />
-                      <span className="text-sm text-[hsl(var(--muted-foreground))]">
-                        Я даю согласие на обработку персональных данных в соответствии с{' '}
-                        <Link to="/kontakty" className="text-[hsl(var(--tr-accent))] underline">политикой конфиденциальности</Link>
-                      </span>
-                    </label>
-
-                    <button
-                      type="submit"
-                      className="w-full inline-flex items-center justify-center gap-2 bg-[hsl(var(--tr-accent))] text-white px-6 py-3 font-semibold rounded hover:bg-[hsl(var(--tr-accent))]/90 transition-colors"
-                    >
-                      <Send size={18} /> Отправить заявку
+                    <button type="button" onClick={() => setCalc({ ...calc, install: 'no' })} className={toggleBtn(calc.install === 'no')}>
+                      Нет
                     </button>
                   </div>
-                </form>
-              )}
-            </div>
-          )}
-        </section>
+                </div>
 
-        {/* Advantages */}
-        <section>
-          <h2 className="font-heading font-bold text-2xl mb-6">Преимущества фасадных кассет</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {siteData.fasadnyeKassety.advantages.map((a) => (
-              <div key={a} className="flex items-start gap-3 bg-white border border-[hsl(var(--border))] rounded-lg p-4">
-                <Check size={20} className="text-[hsl(var(--tr-accent))] mt-0.5 shrink-0" />
-                <span className="text-sm">{a}</span>
-              </div>
-            ))}
+                <button
+                  type="submit"
+                  className="w-full bg-[hsl(var(--tr-accent))] text-white py-4 text-sm font-semibold tracking-widest hover:bg-[hsl(var(--tr-accent))]/90 transition-colors"
+                >
+                  ПОЛУЧИТЬ РАСЧЁТ
+                </button>
+              </form>
+            )}
           </div>
-        </section>
-        <ArticleSection id="fasadnye-kassety" />
+        </div>
+      </div>
+
+      {/* Advantages */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <h2 className="font-heading font-bold text-2xl mb-8">Преимущества фасадных кассет</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {fk.advantages.map((a) => (
+            <div key={a} className="flex items-start gap-3 bg-white border border-[hsl(var(--border))] p-4">
+              <Check size={20} className="text-[hsl(var(--tr-accent))] mt-0.5 shrink-0" />
+              <span className="text-sm">{a}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </>
   );
