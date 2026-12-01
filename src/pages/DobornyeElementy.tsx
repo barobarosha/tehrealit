@@ -1,9 +1,18 @@
 import { useState } from 'react';
-import { ArrowRight, Image as ImageIcon } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { siteData } from '../data/content';
 
 const formatPrice = (value: number) => `${value.toLocaleString('ru-RU')} р.`;
+
+// Фото доборных элементов для карусели
+const CAROUSEL_IMAGES = [
+  { src: '/images/Добор_1.png', alt: 'Отлив из оцинкованной стали' },
+  { src: '/images/Добор_2.png', alt: 'Планка примыкания Z-образная' },
+  { src: '/images/Добор_3.png', alt: 'Планка ендовы' },
+  { src: '/images/Добор_4.png', alt: 'Парапетная крышка' },
+  { src: '/images/Добор_5.png', alt: 'Угол наружный' },
+];
 
 type CardData = {
   name: string;
@@ -19,6 +28,7 @@ export default function DobornyeElementy() {
   const [thickness, setThickness] = useState(card.thicknesses[0]);
   const [size, setSize] = useState(card.sizes[0]);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [slide, setSlide] = useState(0);
 
   // Цена зависит от выбранной толщины металла
   const price = card.prices[thickness] ?? card.prices[card.thicknesses[0]];
@@ -124,6 +134,47 @@ export default function DobornyeElementy() {
             </div>
           </div>
         </div>
+
+
+        {/* Карусель фото */}
+        <section className="mt-16">
+          <h2 className="font-heading font-bold text-2xl mb-6 text-center">Примеры доборных элементов</h2>
+          <div className="relative max-w-3xl mx-auto">
+            <div className="bg-white border border-[hsl(var(--border))] rounded-lg overflow-hidden">
+              <img
+                src={CAROUSEL_IMAGES[slide].src}
+                alt={CAROUSEL_IMAGES[slide].alt}
+                className="w-full aspect-[4/3] object-contain"
+              />
+            </div>
+            <button
+              onClick={() => setSlide((slide - 1 + CAROUSEL_IMAGES.length) % CAROUSEL_IMAGES.length)}
+              aria-label="Предыдущее фото"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 bg-white border border-[hsl(var(--border))] rounded-full flex items-center justify-center hover:border-[hsl(var(--tr-accent))] hover:text-[hsl(var(--tr-accent))] transition-colors shadow-sm"
+            >
+              <ChevronLeft size={20} />
+            </button>
+            <button
+              onClick={() => setSlide((slide + 1) % CAROUSEL_IMAGES.length)}
+              aria-label="Следующее фото"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 bg-white border border-[hsl(var(--border))] rounded-full flex items-center justify-center hover:border-[hsl(var(--tr-accent))] hover:text-[hsl(var(--tr-accent))] transition-colors shadow-sm"
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
+          <div className="flex justify-center gap-2 mt-4">
+            {CAROUSEL_IMAGES.map((img, i) => (
+              <button
+                key={img.src}
+                onClick={() => setSlide(i)}
+                aria-label={`Слайд ${i + 1}`}
+                className={`w-2.5 h-2.5 rounded-full transition-colors ${
+                  i === slide ? 'bg-[hsl(var(--tr-accent))]' : 'bg-[hsl(var(--border))] hover:bg-[hsl(var(--tr-accent))]/40'
+                }`}
+              />
+            ))}
+          </div>
+        </section>
 
         <div className="mt-12 p-6 bg-[hsl(var(--tr-accent))]/5 border border-[hsl(var(--tr-accent))]/20 rounded-lg text-center">
           <h3 className="font-heading font-semibold text-xl mb-2">Не нашли нужный элемент?</h3>
