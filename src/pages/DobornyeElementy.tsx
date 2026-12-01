@@ -7,11 +7,11 @@ const formatPrice = (value: number) => `${value.toLocaleString('ru-RU')} р.`;
 
 // Фото доборных элементов для карусели
 const CAROUSEL_IMAGES = [
-  { src: '/images/Добор_1.png', alt: 'Отлив из оцинкованной стали' },
-  { src: '/images/Добор_2.png', alt: 'Планка примыкания Z-образная' },
-  { src: '/images/Добор_3.png', alt: 'Планка ендовы' },
-  { src: '/images/Добор_4.png', alt: 'Парапетная крышка' },
-  { src: '/images/Добор_5.png', alt: 'Угол наружный' },
+  { src: import.meta.env.BASE_URL + 'images/dobornye/Добор_1.png', alt: 'Отлив из оцинкованной стали' },
+  { src: import.meta.env.BASE_URL + 'images/dobornye/Добор_2.png', alt: 'Планка примыкания Z-образная' },
+  { src: import.meta.env.BASE_URL + 'images/dobornye/Добор_3.png', alt: 'Планка ендовы' },
+  { src: import.meta.env.BASE_URL + 'images/dobornye/Добор_4.png', alt: 'Парапетная крышка' },
+  { src: import.meta.env.BASE_URL + 'images/dobornye/Добор_5.png', alt: 'Угол наружный' },
 ];
 
 type CardData = {
