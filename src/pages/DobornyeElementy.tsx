@@ -5,8 +5,17 @@ import { siteData } from '../data/content';
 
 const formatPrice = (value: number) => `${value.toLocaleString('ru-RU')} р.`;
 
+type CardData = {
+  name: string;
+  prices: Record<string, number>;
+  image: string;
+  thicknesses: string[];
+  sizeLabel: string;
+  sizes: string[];
+};
+
 export default function DobornyeElementy() {
-  const card = siteData.dobornyeElementy.card;
+  const card: CardData = siteData.dobornyeElementy.card;
   const [thickness, setThickness] = useState(card.thicknesses[0]);
   const [size, setSize] = useState(card.sizes[0]);
   const [detailsOpen, setDetailsOpen] = useState(false);
