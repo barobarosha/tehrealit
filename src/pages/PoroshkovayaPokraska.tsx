@@ -48,14 +48,11 @@ export default function PoroshkovayaPokraska() {
             </div>
             <div>
               <h3 className="font-heading font-semibold text-xl mb-2">Покрасочная камера</h3>
-              <p className="text-[hsl(var(--muted-foreground))] mb-4">
-                Размеры камеры позволяют окрашивать изделия до 715×200×180 см. Это значит, что мы можем покрасить практически любые фасадные панели, строительные конструкции и металлоизделия без разборки.
+              <p className="text-[hsl(var(--muted-foreground))]">
+                Наша покрасочная камера длиной 4000 мм позволяет окрашивать изделия практически
+                любых габаритов — от мелких элементов до крупногабаритных фасадных панелей,
+                строительных конструкций и металлоизделий без разборки.
               </p>
-              <div className="flex flex-wrap gap-3">
-                <span className="px-3 py-1 bg-[hsl(var(--muted))] rounded text-sm">715 см — длина</span>
-                <span className="px-3 py-1 bg-[hsl(var(--muted))] rounded text-sm">200 см — ширина</span>
-                <span className="px-3 py-1 bg-[hsl(var(--muted))] rounded text-sm">180 см — высота</span>
-              </div>
             </div>
           </div>
         </section>

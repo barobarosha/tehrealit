@@ -1,4 +1,4 @@
-import { Check, Ruler } from 'lucide-react';
+import { Check, Ruler, PenTool } from 'lucide-react';
 import { siteData } from '../data/content';
 
 export default function AKK() {
@@ -28,6 +28,17 @@ export default function AKK() {
               </tbody>
             </table>
           </div>
+        </section>
+
+        {/* Видимый блок: перфорация и монтаж */}
+        <section className="bg-[hsl(var(--tr-accent))]/5 border-2 border-[hsl(var(--tr-accent))]/30 rounded-lg p-8 lg:p-10 text-center">
+          <PenTool size={36} className="mx-auto mb-4 text-[hsl(var(--tr-accent))]" />
+          <p className="font-heading font-bold text-xl lg:text-2xl leading-snug max-w-3xl mx-auto">
+            Перфорируем и делаем установку —{' '}
+            <span className="text-[hsl(var(--tr-accent))]">
+              сможем отфрезеровать и установить на вашем здании
+            </span>
+          </p>
         </section>
 
         <section>
