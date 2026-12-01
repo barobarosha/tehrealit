@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useState } from 'react';
 import { Check } from 'lucide-react';
 import { siteData } from '../data/content';
+import ContactModal from '../components/ContactModal';
 
 type CatalogCard = {
   id: string;
@@ -109,10 +111,7 @@ function CassetteCard({ card, onOrder }: { card: CatalogCard; onOrder: () => voi
 export default function FasadnyeKassety() {
   const fk = siteData.fasadnyeKassety;
 
-  // Кнопка «Заказать» плавно прокручивает к контактам в подвале сайта
-  const scrollToContacts = () => {
-    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-  };
+  const [modalOpen, setModalOpen] = useState(false);
 
   return (
     <>
@@ -142,7 +141,7 @@ export default function FasadnyeKassety() {
                   }`}
                 >
                   {section.cards.map((card) => (
-                    <CassetteCard key={card.id} card={card} onOrder={scrollToContacts} />
+                    <CassetteCard key={card.id} card={card} onOrder={() => setModalOpen(true)} />
                   ))}
                 </div>
               </section>
@@ -163,6 +162,7 @@ export default function FasadnyeKassety() {
           ))}
         </div>
       </div>
+      <ContactModal open={modalOpen} onClose={() => setModalOpen(false)} />
     </>
   );
 }

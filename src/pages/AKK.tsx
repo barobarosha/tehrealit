@@ -1,7 +1,11 @@
+import { useState } from 'react';
 import { Check, Ruler, PenTool } from 'lucide-react';
 import { siteData } from '../data/content';
+import ContactModal from '../components/ContactModal';
 
 export default function AKK() {
+  const [modalOpen, setModalOpen] = useState(false);
+
   return (
     <>
       <div className="bg-[hsl(var(--tr-dark))] text-white py-12 lg:py-20">
@@ -59,14 +63,15 @@ export default function AKK() {
           <p className="text-white/70 mb-6 max-w-xl mx-auto">
             Отправьте размеры и требования — наш инженер рассчитает стоимость и подберёт оптимальную толщину и тип крепления
           </p>
-          <a
-            href="mailto:fasad14@bk.ru?subject=Расчет АКК"
+          <button
+            onClick={() => setModalOpen(true)}
             className="inline-flex items-center gap-2 bg-[hsl(var(--tr-accent))] text-white px-6 py-3 font-semibold rounded hover:bg-[hsl(var(--tr-accent))]/90 transition-colors"
           >
             Запросить расчёт
-          </a>
+          </button>
         </section>
       </div>
+      <ContactModal open={modalOpen} onClose={() => setModalOpen(false)} />
     </>
   );
 }

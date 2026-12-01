@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { siteData } from '../data/content';
+import ContactModal from '../components/ContactModal';
 
 const formatPrice = (value: number) => `${value.toLocaleString('ru-RU')} р.`;
 
@@ -29,6 +29,9 @@ export default function DobornyeElementy() {
   const [size, setSize] = useState(card.sizes[0]);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [slide, setSlide] = useState(0);
+  const [modalOpen, setModalOpen] = useState(false);
+  const prevSlide = () => setSlide((s) => (s - 1 + CAROUSEL_IMAGES.length) % CAROUSEL_IMAGES.length);
+  const nextSlide = () => setSlide((s) => (s + 1) % CAROUSEL_IMAGES.length);
 
   // Цена зависит от выбранной толщины металла
   const price = card.prices[thickness] ?? card.prices[card.thicknesses[0]];
@@ -52,12 +55,41 @@ export default function DobornyeElementy() {
         {/* Карточка */}
         <div className="max-w-md mx-auto">
           <div className="bg-white border border-[hsl(var(--border))] rounded-lg p-5 flex flex-col">
-            {/* Image */}
-            <div className="bg-[#f5f5f5] aspect-square flex items-center justify-center mb-4">
-              <div className="text-center text-[hsl(var(--muted-foreground))]">
-                <ImageIcon size={40} className="mx-auto mb-2 opacity-40" />
-                <span className="text-xs">[ФОТО: {card.image}]</span>
-              </div>
+            {/* Фото-карусель */}
+            <div className="relative bg-[#f5f5f5] aspect-[4/3] mb-3 overflow-hidden">
+              <img
+                src={CAROUSEL_IMAGES[slide].src}
+                alt={CAROUSEL_IMAGES[slide].alt}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-contain"
+              />
+              <button
+                onClick={prevSlide}
+                aria-label="Предыдущее фото"
+                className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/90 border border-[hsl(var(--border))] rounded-full flex items-center justify-center hover:border-[hsl(var(--tr-accent))] hover:text-[hsl(var(--tr-accent))] transition-colors shadow-sm"
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <button
+                onClick={nextSlide}
+                aria-label="Следующее фото"
+                className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/90 border border-[hsl(var(--border))] rounded-full flex items-center justify-center hover:border-[hsl(var(--tr-accent))] hover:text-[hsl(var(--tr-accent))] transition-colors shadow-sm"
+              >
+                <ChevronRight size={16} />
+              </button>
+            </div>
+            <div className="flex justify-center gap-1.5 mb-4">
+              {CAROUSEL_IMAGES.map((img, i) => (
+                <button
+                  key={img.src}
+                  onClick={() => setSlide(i)}
+                  aria-label={`Фото ${i + 1}`}
+                  className={`w-2 h-2 rounded-full transition-colors ${
+                    i === slide ? 'bg-[hsl(var(--tr-accent))]' : 'bg-[hsl(var(--border))] hover:bg-[hsl(var(--tr-accent))]/40'
+                  }`}
+                />
+              ))}
             </div>
 
             {/* Name */}
@@ -135,62 +167,20 @@ export default function DobornyeElementy() {
           </div>
         </div>
 
-
-        {/* Карусель фото */}
-        <section className="mt-16">
-          <h2 className="font-heading font-bold text-2xl mb-6 text-center">Примеры доборных элементов</h2>
-          <div className="relative max-w-3xl mx-auto">
-            <div className="bg-white border border-[hsl(var(--border))] rounded-lg overflow-hidden">
-              <img
-                src={CAROUSEL_IMAGES[slide].src}
-                alt={CAROUSEL_IMAGES[slide].alt}
-                loading="lazy"
-                decoding="async"
-                className="w-full aspect-[4/3] object-contain"
-              />
-            </div>
-            <button
-              onClick={() => setSlide((slide - 1 + CAROUSEL_IMAGES.length) % CAROUSEL_IMAGES.length)}
-              aria-label="Предыдущее фото"
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 bg-white border border-[hsl(var(--border))] rounded-full flex items-center justify-center hover:border-[hsl(var(--tr-accent))] hover:text-[hsl(var(--tr-accent))] transition-colors shadow-sm"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <button
-              onClick={() => setSlide((slide + 1) % CAROUSEL_IMAGES.length)}
-              aria-label="Следующее фото"
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 bg-white border border-[hsl(var(--border))] rounded-full flex items-center justify-center hover:border-[hsl(var(--tr-accent))] hover:text-[hsl(var(--tr-accent))] transition-colors shadow-sm"
-            >
-              <ChevronRight size={20} />
-            </button>
-          </div>
-          <div className="flex justify-center gap-2 mt-4">
-            {CAROUSEL_IMAGES.map((img, i) => (
-              <button
-                key={img.src}
-                onClick={() => setSlide(i)}
-                aria-label={`Слайд ${i + 1}`}
-                className={`w-2.5 h-2.5 rounded-full transition-colors ${
-                  i === slide ? 'bg-[hsl(var(--tr-accent))]' : 'bg-[hsl(var(--border))] hover:bg-[hsl(var(--tr-accent))]/40'
-                }`}
-              />
-            ))}
-          </div>
-        </section>
-
         <div className="mt-12 p-6 bg-[hsl(var(--tr-accent))]/5 border border-[hsl(var(--tr-accent))]/20 rounded-lg text-center">
           <h3 className="font-heading font-semibold text-xl mb-2">Не нашли нужный элемент?</h3>
           <p className="text-[hsl(var(--muted-foreground))] mb-4">
             Пришлите чертёж или эскиз — изготовим любой доборный элемент по вашим размерам
           </p>
-          <Link
-            to="/kontakty"
+          <button
+            onClick={() => setModalOpen(true)}
             className="inline-flex items-center gap-2 bg-[hsl(var(--tr-accent))] text-white px-6 py-2.5 font-semibold rounded hover:bg-[hsl(var(--tr-accent))]/90 transition-colors"
           >
-            Связаться <ArrowRight size={16} />
-          </Link>
+            Связаться
+          </button>
         </div>
       </div>
+      <ContactModal open={modalOpen} onClose={() => setModalOpen(false)} />
     </>
   );
 }
