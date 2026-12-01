@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useState } from 'react';
 import { Check } from 'lucide-react';
 import { siteData } from '../data/content';
 import ContactModal from '../components/ContactModal';
