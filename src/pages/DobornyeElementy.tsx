@@ -144,6 +144,8 @@ export default function DobornyeElementy() {
               <img
                 src={CAROUSEL_IMAGES[slide].src}
                 alt={CAROUSEL_IMAGES[slide].alt}
+                loading="lazy"
+                decoding="async"
                 className="w-full aspect-[4/3] object-contain"
               />
             </div>

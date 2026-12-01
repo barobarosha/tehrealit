@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Image as ImageIcon } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { siteData } from '../data/content';
 
 type CatalogCard = {
@@ -25,11 +25,8 @@ function CassetteCard({ card, onOrder }: { card: CatalogCard; onOrder: () => voi
   return (
     <div className="bg-white flex flex-col">
       {/* Image */}
-      <div className="bg-[#f5f5f5] aspect-square flex items-center justify-center mb-4">
-        <div className="text-center text-[hsl(var(--muted-foreground))]">
-          <ImageIcon size={40} className="mx-auto mb-2 opacity-40" />
-          <span className="text-xs">[ФОТО: {card.image}]</span>
-        </div>
+      <div className="bg-[#f5f5f5] aspect-square mb-4 overflow-hidden">
+        <img src={card.image} alt={card.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
       </div>
 
       {/* Name */}
