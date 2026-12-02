@@ -2,16 +2,17 @@ import { useState } from 'react';
 import { Check, Ruler, PenTool } from 'lucide-react';
 import { siteData } from '../data/content';
 import ContactModal from '../components/ContactModal';
+import Recommendations from '../components/Recommendations';
 
 export default function AKK() {
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
     <>
-      <div className="bg-[hsl(var(--tr-dark))] text-white py-12 lg:py-20">
+      <div className="bg-[hsl(var(--muted))] py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="font-heading font-bold text-3xl lg:text-5xl mb-4">{siteData.akk.title}</h1>
-          <p className="text-white/70 max-w-3xl text-lg leading-relaxed whitespace-pre-line">
+          <p className="text-[hsl(var(--muted-foreground))] max-w-3xl text-lg leading-relaxed whitespace-pre-line">
             {siteData.akk.intro}
           </p>
         </div>
@@ -57,21 +58,22 @@ export default function AKK() {
           </div>
         </section>
 
-        <section className="bg-[hsl(var(--tr-dark))] text-white rounded-lg p-8 lg:p-12 text-center">
+        <section className="bg-white border border-[hsl(var(--border))] rounded-lg p-8 lg:p-12 text-center">
           <Ruler size={40} className="mx-auto mb-4 text-[hsl(var(--tr-accent))]" />
-          <h2 className="font-heading font-bold text-2xl mb-4">Нужен расчёт на АКК?</h2>
-          <p className="text-white/70 mb-6 max-w-xl mx-auto">
+          <h2 className="font-heading font-bold text-2xl mb-4 text-[hsl(var(--foreground))]">Нужен расчёт на АКК?</h2>
+          <p className="text-[hsl(var(--muted-foreground))] mb-6 max-w-xl mx-auto">
             Отправьте размеры и требования — наш инженер рассчитает стоимость и подберёт оптимальную толщину и тип крепления
           </p>
           <button
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-2 bg-[hsl(var(--tr-accent))] text-[hsl(var(--tr-dark))] px-6 py-3 font-semibold rounded hover:bg-[hsl(var(--tr-accent))]/90 transition-colors"
+            className="inline-flex items-center gap-2 bg-white border border-[hsl(var(--border))] text-[hsl(var(--foreground))] px-6 py-3 font-semibold rounded hover:bg-[hsl(var(--muted))] transition-colors"
           >
             Запросить расчёт
           </button>
         </section>
       </div>
       <ContactModal open={modalOpen} onClose={() => setModalOpen(false)} />
+      <Recommendations exclude="/alyuminievye-kompozitnye-kassety" />
     </>
   );
 }

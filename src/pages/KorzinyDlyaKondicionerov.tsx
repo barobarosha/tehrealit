@@ -1,13 +1,14 @@
 import { Check, Phone, Ruler } from 'lucide-react';
 import { siteData } from '../data/content';
+import Recommendations from '../components/Recommendations';
 
 export default function KorzinyDlyaKondicionerov() {
   return (
     <>
-      <div className="bg-[hsl(var(--tr-dark))] text-white py-12 lg:py-20">
+      <div className="bg-[hsl(var(--muted))] py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="font-heading font-bold text-3xl lg:text-5xl mb-4">{siteData.korziny.title}</h1>
-          <p className="text-white/70 max-w-3xl text-lg leading-relaxed whitespace-pre-line">
+          <p className="text-[hsl(var(--muted-foreground))] max-w-3xl text-lg leading-relaxed whitespace-pre-line">
             {siteData.korziny.intro}
           </p>
         </div>
@@ -50,10 +51,10 @@ export default function KorzinyDlyaKondicionerov() {
               ))}
             </ul>
           </div>
-          <div className="bg-[hsl(var(--tr-dark))] text-white rounded-lg p-6 flex flex-col justify-center">
+          <div className="bg-white border border-[hsl(var(--border))] rounded-lg p-6 flex flex-col justify-center">
             <Ruler size={32} className="mb-4 text-[hsl(var(--tr-accent))]" />
             <h3 className="font-heading font-semibold text-xl mb-2">Как заказать</h3>
-            <ol className="space-y-2 text-sm text-white/80 mb-6">
+            <ol className="space-y-2 text-sm text-[hsl(var(--muted-foreground))] mb-6">
               <li>1. Пришлите модель кондиционера или размеры блока</li>
               <li>2. Мы рассчитаем стоимость за 1 день</li>
               <li>3. Изготовим с окраской в выбранный цвет</li>
@@ -61,13 +62,14 @@ export default function KorzinyDlyaKondicionerov() {
             </ol>
             <a
               href="tel:+79856734656"
-              className="inline-flex items-center gap-2 bg-[hsl(var(--tr-accent))] text-[hsl(var(--tr-dark))] px-5 py-2.5 font-semibold rounded hover:bg-[hsl(var(--tr-accent))]/90 transition-colors w-fit"
+              className="inline-flex items-center gap-2 bg-white border border-[hsl(var(--border))] text-[hsl(var(--foreground))] px-5 py-2.5 font-semibold rounded hover:bg-[hsl(var(--muted))] transition-colors w-fit"
             >
               <Phone size={16} /> Позвонить
             </a>
           </div>
         </section>
       </div>
+      <Recommendations exclude="/korziny-dlya-kondicionerov" />
     </>
   );
 }

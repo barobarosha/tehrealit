@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { siteData } from '../data/content';
+import Recommendations from '../components/Recommendations';
 
 const categories = ['Все', 'Фасадные кассеты', 'АКК', 'Профнастил', 'Доборные элементы', 'Порошковая покраска'];
 
@@ -11,10 +12,10 @@ export default function Galereya() {
 
   return (
     <>
-      <div className="bg-[hsl(var(--tr-dark))] text-white py-12 lg:py-20">
+      <div className="bg-[hsl(var(--muted))] py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="font-heading font-bold text-3xl lg:text-5xl mb-4">{siteData.gallery.title}</h1>
-          <p className="text-white/70 max-w-2xl text-lg">{siteData.gallery.description}</p>
+          <p className="text-[hsl(var(--muted-foreground))] max-w-2xl text-lg">{siteData.gallery.description}</p>
         </div>
       </div>
 
@@ -26,7 +27,7 @@ export default function Galereya() {
               onClick={() => setFilter(c)}
               className={`px-4 py-2 rounded border text-sm font-medium transition-colors ${
                 filter === c
-                  ? 'bg-[hsl(var(--tr-accent))] text-[hsl(var(--tr-dark))] border-[hsl(var(--tr-accent))]'
+                  ? 'bg-white text-[hsl(var(--foreground))] border-[hsl(var(--foreground))]/50'
                   : 'bg-white text-[hsl(var(--foreground))] border-[hsl(var(--border))] hover:border-[hsl(var(--tr-accent))]'
               }`}
             >
@@ -53,6 +54,7 @@ export default function Galereya() {
           ))}
         </div>
       </div>
+      <Recommendations exclude="/galereya" />
     </>
   );
 }

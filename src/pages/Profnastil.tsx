@@ -1,12 +1,13 @@
 import { siteData } from '../data/content';
+import Recommendations from '../components/Recommendations';
 
 export default function Profnastil() {
   return (
     <>
-      <div className="bg-[hsl(var(--tr-dark))] text-white py-12 lg:py-20">
+      <div className="bg-[hsl(var(--muted))] py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="font-heading font-bold text-3xl lg:text-5xl mb-4">{siteData.profnastil.title}</h1>
-          <p className="text-white/70 max-w-3xl text-lg leading-relaxed whitespace-pre-line">
+          <p className="text-[hsl(var(--muted-foreground))] max-w-3xl text-lg leading-relaxed whitespace-pre-line">
             {siteData.profnastil.intro}
           </p>
         </div>
@@ -55,6 +56,7 @@ export default function Profnastil() {
           </div>
         </section>
       </div>
+      <Recommendations exclude="/profnastil" />
     </>
   );
 }

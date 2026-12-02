@@ -31,6 +31,12 @@ const SLIDES = [
     text: 'Покрасочная камера 4000 мм — окраска в любой цвет по каталогу RAL',
     link: '/poroshkovaya-pokraska',
   },
+  {
+    image: img('korziny.jpeg'),
+    title: 'Корзины для кондиционеров',
+    text: 'Скрываем наружные блоки кондиционеров красиво и безопасно',
+    link: '/korziny-dlya-kondicionerov',
+  },
 ];
 
 // Карточки разделов (как на старом сайте)
@@ -39,6 +45,7 @@ const CARDS = [
   { title: 'Наша Галерея', image: img('galereya.jpg'), link: '/galereya' },
   { title: 'Профнастил', image: img('profnastil.jpg'), link: '/profnastil' },
   { title: 'Доборные элементы', image: img('dobor.jpg'), link: '/dobornye-elementy' },
+  { title: 'Корзины для кондиционеров', image: img('korziny.jpeg'), link: '/korziny-dlya-kondicionerov' },
   { title: 'Алюминиевые Композитные Кассеты', image: img('akk.jpg'), link: '/alyuminievye-kompozitnye-kassety' },
   { title: 'Фасадные Кассеты', image: img('kassety.jpg'), link: '/fasadnye-kassety' },
   { title: 'Порошковая Покраска', image: img('pokraska.jpg'), link: '/poroshkovaya-pokraska' },
@@ -59,7 +66,7 @@ export default function Home() {
   return (
     <>
       {/* Главный слайдер */}
-      <section className="relative w-full h-[440px] md:h-[540px] overflow-hidden bg-[hsl(var(--tr-dark))]">
+      <section className="relative w-full h-[440px] md:h-[540px] overflow-hidden bg-white">
         {SLIDES.map((s, i) => (
           <div
             key={s.link}
@@ -68,7 +75,7 @@ export default function Home() {
             }`}
           >
             <img src={s.image} alt={s.title} className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-black/40" />
+            <div className="absolute inset-0 bg-black/30" />
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
               <h1 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-white mb-4 drop-shadow-lg">
                 {s.title}
@@ -76,7 +83,7 @@ export default function Home() {
               <p className="text-white/95 text-lg md:text-xl max-w-2xl mb-8 drop-shadow">{s.text}</p>
               <Link
                 to={s.link}
-                className="inline-flex items-center bg-[hsl(var(--tr-accent))] text-[hsl(var(--tr-dark))] px-8 py-3.5 font-heading font-semibold tracking-wide text-lg rounded hover:opacity-90 transition-opacity"
+                className="inline-flex items-center bg-white text-[hsl(var(--foreground))] px-8 py-3.5 hover:bg-[hsl(var(--muted))] font-heading font-semibold tracking-wide text-lg rounded hover:opacity-90 transition-opacity"
               >
                 ПОСМОТРЕТЬ »
               </Link>
