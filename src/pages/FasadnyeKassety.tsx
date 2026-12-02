@@ -49,7 +49,7 @@ function CassetteCard({ card, onOrder }: { card: CatalogCard; onOrder: () => voi
               onClick={() => setThickness(t)}
               className={`px-3 py-1.5 rounded text-sm font-medium transition-colors ${
                 thickness === t
-                  ? 'bg-[hsl(var(--tr-accent))] text-white'
+                  ? 'bg-[hsl(var(--tr-accent))] text-[hsl(var(--tr-dark))]'
                   : 'bg-white border border-[hsl(var(--border))] hover:border-[hsl(var(--tr-accent))]'
               }`}
             >
@@ -69,7 +69,7 @@ function CassetteCard({ card, onOrder }: { card: CatalogCard; onOrder: () => voi
               onClick={() => setSize(s)}
               className={`px-3 py-1.5 rounded text-sm transition-colors ${
                 size === s
-                  ? 'bg-[hsl(var(--tr-accent))] text-white'
+                  ? 'bg-[hsl(var(--tr-accent))] text-[hsl(var(--tr-dark))]'
                   : 'bg-white border border-[hsl(var(--border))] hover:border-[hsl(var(--tr-accent))]'
               }`}
             >
@@ -92,7 +92,7 @@ function CassetteCard({ card, onOrder }: { card: CatalogCard; onOrder: () => voi
       <div className="mt-auto flex gap-2">
         <button
           onClick={() => setDetailsOpen(!detailsOpen)}
-          className="flex-1 bg-[hsl(var(--tr-accent))] text-white py-2.5 text-sm font-semibold tracking-wide hover:bg-[hsl(var(--tr-accent))]/90 transition-colors"
+          className="flex-1 bg-[hsl(var(--tr-accent))] text-[hsl(var(--tr-dark))] py-2.5 text-sm font-semibold tracking-wide hover:bg-[hsl(var(--tr-accent))]/90 transition-colors"
         >
           ПОДРОБНЕЕ
         </button>

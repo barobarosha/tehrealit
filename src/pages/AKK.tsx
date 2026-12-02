@@ -65,7 +65,7 @@ export default function AKK() {
           </p>
           <button
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-2 bg-[hsl(var(--tr-accent))] text-white px-6 py-3 font-semibold rounded hover:bg-[hsl(var(--tr-accent))]/90 transition-colors"
+            className="inline-flex items-center gap-2 bg-[hsl(var(--tr-accent))] text-[hsl(var(--tr-dark))] px-6 py-3 font-semibold rounded hover:bg-[hsl(var(--tr-accent))]/90 transition-colors"
           >
             Запросить расчёт
           </button>

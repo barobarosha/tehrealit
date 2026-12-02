@@ -90,7 +90,7 @@ export default function Layout() {
             <div className="flex items-center gap-3">
               <a
                 href="tel:+79856734656"
-                className="hidden md:inline-flex items-center gap-2 bg-[hsl(var(--tr-accent))] text-white px-4 py-2 text-sm font-semibold rounded hover:bg-[hsl(var(--tr-accent))]/90 transition-colors"
+                className="hidden md:inline-flex items-center gap-2 bg-[hsl(var(--tr-accent))] text-[hsl(var(--tr-dark))] px-4 py-2 text-sm font-semibold rounded hover:bg-[hsl(var(--tr-accent))]/90 transition-colors"
               >
                 <Phone size={16} />
                 Позвонить

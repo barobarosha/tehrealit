@@ -1,134 +1,143 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Phone, Shield, Truck, Palette, Ruler, ChevronRight } from 'lucide-react';
-import { siteData } from '../data/content';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+
+// Путь к картинкам с учётом base сайта (/tehrealit/)
+const img = (name: string) => import.meta.env.BASE_URL + 'images/home/' + name;
+
+// Слайды главного слайдера
+const SLIDES = [
+  {
+    image: img('profnastil.jpg'),
+    title: 'Профнастил',
+    text: 'Профнастил для крыши — экономичное решение с долгим сроком службы',
+    link: '/profnastil',
+  },
+  {
+    image: img('kassety.jpg'),
+    title: 'Фасадные Кассеты',
+    text: 'Изготавливаем кассеты из оцинкованной стали открытого типа любых размеров',
+    link: '/fasadnye-kassety',
+  },
+  {
+    image: img('akk.jpg'),
+    title: 'Алюминиевые Композитные Кассеты',
+    text: 'Лёгкий, ровный и долговечный материал для современных фасадов',
+    link: '/alyuminievye-kompozitnye-kassety',
+  },
+  {
+    image: img('pokraska.jpg'),
+    title: 'Порошковая Покраска',
+    text: 'Покрасочная камера 4000 мм — окраска в любой цвет по каталогу RAL',
+    link: '/poroshkovaya-pokraska',
+  },
+];
+
+// Карточки разделов (как на старом сайте)
+const CARDS = [
+  { title: 'Наши Контакты', image: img('kontakty.jpg'), link: '/kontakty' },
+  { title: 'Наша Галерея', image: img('galereya.jpg'), link: '/galereya' },
+  { title: 'Профнастил', image: img('profnastil.jpg'), link: '/profnastil' },
+  { title: 'Доборные элементы', image: img('dobor.jpg'), link: '/dobornye-elementy' },
+  { title: 'Алюминиевые Композитные Кассеты', image: img('akk.jpg'), link: '/alyuminievye-kompozitnye-kassety' },
+  { title: 'Фасадные Кассеты', image: img('kassety.jpg'), link: '/fasadnye-kassety' },
+  { title: 'Порошковая Покраска', image: img('pokraska.jpg'), link: '/poroshkovaya-pokraska' },
+];
 
 export default function Home() {
+  const [slide, setSlide] = useState(0);
+
+  // Автопрокрутка слайдера: смена каждые 6 секунд (таймер сбрасывается при ручном переключении)
+  useEffect(() => {
+    const t = setTimeout(() => setSlide((slide + 1) % SLIDES.length), 6000);
+    return () => clearTimeout(t);
+  }, [slide]);
+
+  const prevSlide = () => setSlide((slide - 1 + SLIDES.length) % SLIDES.length);
+  const nextSlide = () => setSlide((slide + 1) % SLIDES.length);
+
   return (
     <>
-      {/* Hero */}
-      <section className="relative bg-[hsl(var(--tr-dark))] text-white overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0" style={{
-            backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.03) 10px, rgba(255,255,255,0.03) 20px)'
-          }} />
-        </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
-          <div className="max-w-3xl">
-            <h1 className="font-heading font-bold text-4xl sm:text-5xl lg:text-6xl mb-6 leading-tight">
-              {siteData.hero.title}
-            </h1>
-            <p className="text-lg sm:text-xl text-white/80 mb-8 max-w-2xl leading-relaxed">
-              {siteData.hero.subtitle}
-            </p>
-            <div className="flex flex-wrap gap-4">
+      {/* Главный слайдер */}
+      <section className="relative w-full h-[440px] md:h-[540px] overflow-hidden bg-[hsl(var(--tr-dark))]">
+        {SLIDES.map((s, i) => (
+          <div
+            key={s.link}
+            className={`absolute inset-0 transition-opacity duration-700 ${
+              i === slide ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            }`}
+          >
+            <img src={s.image} alt={s.title} className="w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-black/40" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+              <h1 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-white mb-4 drop-shadow-lg">
+                {s.title}
+              </h1>
+              <p className="text-white/95 text-lg md:text-xl max-w-2xl mb-8 drop-shadow">{s.text}</p>
               <Link
-                to="/fasadnye-kassety"
-                className="inline-flex items-center gap-2 bg-[hsl(var(--tr-accent))] text-white px-6 py-3 font-semibold rounded hover:bg-[hsl(var(--tr-accent))]/90 transition-colors"
+                to={s.link}
+                className="inline-flex items-center bg-[hsl(var(--tr-accent))] text-[hsl(var(--tr-dark))] px-8 py-3.5 font-heading font-semibold tracking-wide text-lg rounded hover:opacity-90 transition-opacity"
               >
-                {siteData.hero.ctaPrimary}
-                <ArrowRight size={18} />
-              </Link>
-              <Link
-                to="/galereya"
-                className="inline-flex items-center gap-2 bg-white/10 text-white px-6 py-3 font-semibold rounded hover:bg-white/20 transition-colors"
-              >
-                {siteData.hero.ctaSecondary}
-                <ChevronRight size={18} />
+                ПОСМОТРЕТЬ »
               </Link>
             </div>
           </div>
-        </div>
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[hsl(var(--background))] to-transparent" />
-      </section>
+        ))}
 
-      {/* Services */}
-      <section className="py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="font-heading font-bold text-3xl mb-4">Наши услуги</h2>
-            <p className="text-[hsl(var(--muted-foreground))] max-w-2xl mx-auto">
-              Полный цикл работ — от проектирования и производства до доставки и монтажа
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {siteData.services.map((service) => (
-              <Link
-                key={service.link}
-                to={service.link}
-                className="group bg-white border border-[hsl(var(--border))] rounded-lg p-6 lg:p-8 hover:border-[hsl(var(--tr-accent))]/30 hover:shadow-lg transition-all"
-              >
-                <h3 className="font-heading font-semibold text-xl mb-3 group-hover:text-[hsl(var(--tr-accent))] transition-colors">
-                  {service.title}
-                </h3>
-                <p className="text-[hsl(var(--muted-foreground))] mb-4 leading-relaxed">
-                  {service.description}
-                </p>
-                <ul className="space-y-1.5 mb-4">
-                  {service.features.map((f) => (
-                    <li key={f} className="flex items-center gap-2 text-sm text-[hsl(var(--foreground))]">
-                      <span className="w-1.5 h-1.5 bg-[hsl(var(--tr-accent))] rounded-full shrink-0" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <span className="inline-flex items-center gap-1 text-sm font-medium text-[hsl(var(--tr-accent))]">
-                  Подробнее <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                </span>
-              </Link>
-            ))}
-          </div>
+        <button
+          onClick={prevSlide}
+          aria-label="Предыдущий слайд"
+          className="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 bg-white/70 hover:bg-white text-gray-700 flex items-center justify-center rounded-sm transition-colors"
+        >
+          <ChevronLeft size={24} />
+        </button>
+        <button
+          onClick={nextSlide}
+          aria-label="Следующий слайд"
+          className="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 bg-white/70 hover:bg-white text-gray-700 flex items-center justify-center rounded-sm transition-colors"
+        >
+          <ChevronRight size={24} />
+        </button>
+
+        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2">
+          {SLIDES.map((s, i) => (
+            <button
+              key={s.link}
+              onClick={() => setSlide(i)}
+              aria-label={`Слайд ${i + 1}`}
+              className={`h-2.5 rounded-full transition-all ${
+                i === slide ? 'w-7 bg-white' : 'w-2.5 bg-white/50 hover:bg-white/80'
+              }`}
+            />
+          ))}
         </div>
       </section>
 
-      {/* Advantages */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="font-heading font-bold text-3xl mb-4">Почему выбирают нас</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              { icon: Shield, title: 'Гарантия качества', desc: 'Сертифицированная продукция, контроль на всех этапах производства' },
-              { icon: Truck, title: 'Доставка по России', desc: 'Собственный автопарк, отгрузка в любой регион РФ' },
-              { icon: Palette, title: 'Любые цвета RAL', desc: 'Порошковая окраска в любой цвет по каталогу RAL и RR' },
-              { icon: Ruler, title: 'Точность размеров', desc: 'Современное оборудование, погрешность не более 0,5 мм' },
-            ].map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="text-center">
-                <div className="w-14 h-14 bg-[hsl(var(--tr-accent))]/10 rounded-lg flex items-center justify-center mx-auto mb-4">
-                  <Icon size={28} className="text-[hsl(var(--tr-accent))]" />
-                </div>
-                <h3 className="font-heading font-semibold text-lg mb-2">{title}</h3>
-                <p className="text-sm text-[hsl(var(--muted-foreground))]">{desc}</p>
+      {/* Карточки разделов */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+          {CARDS.map((c) => (
+            <Link
+              key={c.link}
+              to={c.link}
+              className="group bg-white border border-[hsl(var(--border))] overflow-hidden hover:shadow-lg transition-shadow"
+            >
+              <div className="h-44 md:h-56 overflow-hidden">
+                <img
+                  src={c.image}
+                  alt={c.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-16 lg:py-24 bg-[hsl(var(--tr-dark))] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-heading font-bold text-3xl mb-4">Нужна консультация?</h2>
-          <p className="text-white/70 mb-8 max-w-xl mx-auto">
-            Позвоните или напишите нам — расскажем о вариантах, рассчитаем стоимость и сроки под ваш проект
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <a
-              href="tel:+79856734656"
-              className="inline-flex items-center gap-2 bg-[hsl(var(--tr-accent))] text-white px-6 py-3 font-semibold rounded hover:bg-[hsl(var(--tr-accent))]/90 transition-colors"
-            >
-              <Phone size={18} />
-              +7 (985) 673-46-56
-            </a>
-            <a
-              href="https://wa.me/79663274477"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white/10 text-white px-6 py-3 font-semibold rounded hover:bg-white/20 transition-colors"
-            >
-              Написать в WhatsApp
-            </a>
-          </div>
+              <div className="py-4 px-3 text-center">
+                <h3 className="font-heading font-semibold text-base md:text-lg leading-snug group-hover:text-[hsl(var(--tr-accent))] group-hover:underline underline-offset-4 transition-colors">
+                  {c.title}
+                </h3>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
     </>

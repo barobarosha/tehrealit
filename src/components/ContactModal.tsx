@@ -58,7 +58,7 @@ export default function ContactModal({ open, onClose }: Props) {
             className="flex items-center gap-4 border border-[hsl(var(--border))] rounded-lg p-4 hover:border-[hsl(var(--tr-accent))] transition-colors group"
           >
             <div className="w-11 h-11 bg-[hsl(var(--tr-accent))]/10 rounded-lg flex items-center justify-center shrink-0 group-hover:bg-[hsl(var(--tr-accent))] transition-colors">
-              <Phone size={20} className="text-[hsl(var(--tr-accent))] group-hover:text-white transition-colors" />
+              <Phone size={20} className="text-[hsl(var(--tr-gray))] group-hover:text-[hsl(var(--tr-dark))] transition-colors" />
             </div>
             <div>
               <div className="font-semibold">{phones[0].number}</div>
@@ -73,7 +73,7 @@ export default function ContactModal({ open, onClose }: Props) {
             className="flex items-center gap-4 border border-[hsl(var(--border))] rounded-lg p-4 hover:border-[hsl(var(--tr-accent))] transition-colors group"
           >
             <div className="w-11 h-11 bg-[hsl(var(--tr-accent))]/10 rounded-lg flex items-center justify-center shrink-0 group-hover:bg-[hsl(var(--tr-accent))] transition-colors">
-              <MessageCircle size={20} className="text-[hsl(var(--tr-accent))] group-hover:text-white transition-colors" />
+              <MessageCircle size={20} className="text-[hsl(var(--tr-gray))] group-hover:text-[hsl(var(--tr-dark))] transition-colors" />
             </div>
             <div>
               <div className="font-semibold">{phones[1].number}</div>
@@ -86,7 +86,7 @@ export default function ContactModal({ open, onClose }: Props) {
             className="flex items-center gap-4 border border-[hsl(var(--border))] rounded-lg p-4 hover:border-[hsl(var(--tr-accent))] transition-colors group"
           >
             <div className="w-11 h-11 bg-[hsl(var(--tr-accent))]/10 rounded-lg flex items-center justify-center shrink-0 group-hover:bg-[hsl(var(--tr-accent))] transition-colors">
-              <Mail size={20} className="text-[hsl(var(--tr-accent))] group-hover:text-white transition-colors" />
+              <Mail size={20} className="text-[hsl(var(--tr-gray))] group-hover:text-[hsl(var(--tr-dark))] transition-colors" />
             </div>
             <div>
               <div className="font-semibold">{email}</div>

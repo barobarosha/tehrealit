@@ -26,7 +26,7 @@ export default function Galereya() {
               onClick={() => setFilter(c)}
               className={`px-4 py-2 rounded border text-sm font-medium transition-colors ${
                 filter === c
-                  ? 'bg-[hsl(var(--tr-accent))] text-white border-[hsl(var(--tr-accent))]'
+                  ? 'bg-[hsl(var(--tr-accent))] text-[hsl(var(--tr-dark))] border-[hsl(var(--tr-accent))]'
                   : 'bg-white text-[hsl(var(--foreground))] border-[hsl(var(--border))] hover:border-[hsl(var(--tr-accent))]'
               }`}
             >

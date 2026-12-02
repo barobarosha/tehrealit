@@ -111,7 +111,7 @@ export default function DobornyeElementy() {
                     onClick={() => setThickness(t)}
                     className={`px-3 py-1.5 rounded text-sm font-medium transition-colors ${
                       thickness === t
-                        ? 'bg-[hsl(var(--tr-accent))] text-white'
+                        ? 'bg-[hsl(var(--tr-accent))] text-[hsl(var(--tr-dark))]'
                         : 'bg-white border border-[hsl(var(--border))] hover:border-[hsl(var(--tr-accent))]'
                     }`}
                   >
@@ -131,7 +131,7 @@ export default function DobornyeElementy() {
                     onClick={() => setSize(s)}
                     className={`px-3 py-1.5 rounded text-sm transition-colors ${
                       size === s
-                        ? 'bg-[hsl(var(--tr-accent))] text-white'
+                        ? 'bg-[hsl(var(--tr-accent))] text-[hsl(var(--tr-dark))]'
                         : 'bg-white border border-[hsl(var(--border))] hover:border-[hsl(var(--tr-accent))]'
                     }`}
                   >
@@ -153,7 +153,7 @@ export default function DobornyeElementy() {
             <div className="mt-auto flex gap-2">
               <button
                 onClick={() => setDetailsOpen(!detailsOpen)}
-                className="flex-1 bg-[hsl(var(--tr-accent))] text-white py-2.5 text-sm font-semibold tracking-wide hover:bg-[hsl(var(--tr-accent))]/90 transition-colors"
+                className="flex-1 bg-[hsl(var(--tr-accent))] text-[hsl(var(--tr-dark))] py-2.5 text-sm font-semibold tracking-wide hover:bg-[hsl(var(--tr-accent))]/90 transition-colors"
               >
                 ПОДРОБНЕЕ
               </button>
@@ -174,7 +174,7 @@ export default function DobornyeElementy() {
           </p>
           <button
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-2 bg-[hsl(var(--tr-accent))] text-white px-6 py-2.5 font-semibold rounded hover:bg-[hsl(var(--tr-accent))]/90 transition-colors"
+            className="inline-flex items-center gap-2 bg-[hsl(var(--tr-accent))] text-[hsl(var(--tr-dark))] px-6 py-2.5 font-semibold rounded hover:bg-[hsl(var(--tr-accent))]/90 transition-colors"
           >
             Связаться
           </button>

@@ -61,7 +61,7 @@ export default function KorzinyDlyaKondicionerov() {
             </ol>
             <a
               href="tel:+79856734656"
-              className="inline-flex items-center gap-2 bg-[hsl(var(--tr-accent))] text-white px-5 py-2.5 font-semibold rounded hover:bg-[hsl(var(--tr-accent))]/90 transition-colors w-fit"
+              className="inline-flex items-center gap-2 bg-[hsl(var(--tr-accent))] text-[hsl(var(--tr-dark))] px-5 py-2.5 font-semibold rounded hover:bg-[hsl(var(--tr-accent))]/90 transition-colors w-fit"
             >
               <Phone size={16} /> Позвонить
             </a>
