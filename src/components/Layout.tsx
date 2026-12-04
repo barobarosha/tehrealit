@@ -36,9 +36,9 @@ export default function Layout() {
       <div className="bg-white text-[hsl(var(--foreground))] text-sm border-b border-[hsl(var(--border))]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-4">
-            <a href="tel:+79856734656" className="flex items-center gap-1.5 hover:text-[hsl(var(--tr-accent))] transition-colors">
+            <a href="tel:+79663274477" className="flex items-center gap-1.5 hover:text-[hsl(var(--tr-accent))] transition-colors">
               <Phone size={14} />
-              <span>+7 (985) 673-46-56</span>
+              <span>+7 (966) 327-44-77</span>
             </a>
             <a href="https://wa.me/79663274477" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-[hsl(var(--tr-accent))] transition-colors">
               <Phone size={14} />
@@ -89,7 +89,7 @@ export default function Layout() {
 
             <div className="flex items-center gap-3">
               <a
-                href="tel:+79856734656"
+                href="tel:+79663274477"
                 className="hidden md:inline-flex items-center gap-2 bg-white border border-[hsl(var(--border))] text-[hsl(var(--foreground))] px-4 py-2 text-sm font-semibold rounded hover:bg-[hsl(var(--muted))] transition-colors"
               >
                 <Phone size={16} />
@@ -125,9 +125,9 @@ export default function Layout() {
                 </Link>
               ))}
               <div className="pt-3 border-t border-[hsl(var(--border))] space-y-2">
-                <a href="tel:+79856734656" className="flex items-center gap-2 text-sm">
+                <a href="tel:+79663274477" className="flex items-center gap-2 text-sm">
                   <Phone size={14} className="text-[hsl(var(--tr-accent))]" />
-                  +7 (985) 673-46-56
+                  +7 (966) 327-44-77
                 </a>
                 <a href="https://wa.me/79663274477" className="flex items-center gap-2 text-sm">
                   <Phone size={14} className="text-[hsl(var(--tr-accent))]" />
@@ -182,9 +182,9 @@ export default function Layout() {
               <h4 className="font-heading font-semibold text-base mb-4">Контакты</h4>
               <ul className="space-y-3">
                 <li>
-                  <a href="tel:+79856734656" className="flex items-center gap-2 text-white/70 text-sm hover:text-[hsl(var(--tr-accent))] transition-colors">
+                  <a href="tel:+79663274477" className="flex items-center gap-2 text-white/70 text-sm hover:text-[hsl(var(--tr-accent))] transition-colors">
                     <Phone size={14} />
-                    +7 (985) 673-46-56
+                    +7 (966) 327-44-77
                   </a>
                 </li>
                 <li>

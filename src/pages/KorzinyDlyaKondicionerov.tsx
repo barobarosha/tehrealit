@@ -61,7 +61,7 @@ export default function KorzinyDlyaKondicionerov() {
               <li>4. Доставим по всей России</li>
             </ol>
             <a
-              href="tel:+79856734656"
+              href="tel:+79663274477"
               className="inline-flex items-center gap-2 bg-white border border-[hsl(var(--border))] text-[hsl(var(--foreground))] px-5 py-2.5 font-semibold rounded hover:bg-[hsl(var(--muted))] transition-colors w-fit"
             >
               <Phone size={16} /> Позвонить

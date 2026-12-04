@@ -26,9 +26,9 @@ export default function Kontakty() {
                     <Phone size={18} className="text-[hsl(var(--foreground))]" />
                   </div>
                   <div>
-                    <div className="text-sm text-[hsl(var(--muted-foreground))] mb-1">Основной телефон</div>
-                    <a href="tel:+79856734656" className="font-semibold text-lg hover:underline transition-colors">
-                      +7 (985) 673-46-56
+                    <div className="text-sm text-[hsl(var(--muted-foreground))] mb-1">Телефон</div>
+                    <a href="tel:+79663274477" className="font-semibold text-lg hover:underline transition-colors">
+                      +7 (966) 327-44-77
                     </a>
                   </div>
                 </div>
@@ -91,7 +91,7 @@ export default function Kontakty() {
               </p>
               <div className="flex flex-wrap gap-3">
                 <a
-                  href="tel:+79856734656"
+                  href="tel:+79663274477"
                   className="inline-flex items-center gap-2 bg-white border border-[hsl(var(--border))] text-[hsl(var(--foreground))] px-5 py-2.5 font-semibold rounded hover:bg-[hsl(var(--muted))] transition-colors"
                 >
                   <Phone size={16} /> Позвонить

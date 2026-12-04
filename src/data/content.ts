@@ -4,7 +4,7 @@ export const siteData = {
     shortName: 'Техреалит',
     tagline: 'Фасадные системы',
     phones: [
-      { number: '+7 (985) 673-46-56', label: 'Основной', link: 'tel:+79856734656' },
+      { number: '+7 (966) 327-44-77', label: 'Телефон', link: 'tel:+79663274477' },
       { number: '+7 (966) 327-44-77', label: 'WhatsApp', link: 'https://wa.me/79663274477', isWhatsApp: true },
     ],
     email: 'fasad14@bk.ru',

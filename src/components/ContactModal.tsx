@@ -62,7 +62,7 @@ export default function ContactModal({ open, onClose }: Props) {
             </div>
             <div>
               <div className="font-semibold">{phones[0].number}</div>
-              <div className="text-xs text-[hsl(var(--muted-foreground))]">основной телефон</div>
+              <div className="text-xs text-[hsl(var(--muted-foreground))]">позвонить</div>
             </div>
           </a>
 
