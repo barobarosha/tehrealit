@@ -5,7 +5,7 @@ import { Phone, Mail, Clock, MapPin, Menu, X, ChevronRight } from 'lucide-react'
 const navItems = [
   { label: 'Главная', path: '/' },
   { label: 'Фасадные кассеты', path: '/fasadnye-kassety' },
-  { label: 'АКК', path: '/alyuminievye-kompozitnye-kassety' },
+  { label: 'АКП', path: '/alyuminievye-kompozitnye-kassety' },
   { label: 'Покраска', path: '/poroshkovaya-pokraska' },
   { label: 'Профнастил', path: '/profnastil' },
   { label: 'Доборные элементы', path: '/dobornye-elementy' },

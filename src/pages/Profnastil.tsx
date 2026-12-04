@@ -1,6 +1,110 @@
 import { siteData } from '../data/content';
 import Recommendations from '../components/Recommendations';
 
+const IMG = import.meta.env.BASE_URL + 'images/home/profnastil.jpg';
+
+// Каталог профнастила: наименование, ширина полезная (общая), толщина, цвет, цена руб/м²
+const CATALOG = [
+  ['Профнастил НС35-1000 оцинкованный', '1000 (1060)', '0,4', 'Zn (цинк)', '303.00'],
+  ['Профнастил НС35-1000 оцинкованный', '1000 (1060)', '0,45', 'Zn (цинк)', '329.00'],
+  ['Профнастил НС35-1000 оцинкованный', '1000 (1060)', '0,65', 'Zn (цинк)', '438.00'],
+  ['Профнастил НС20-1100 оцинкованный', '1100 (1150)', '0,55', 'Zn (цинк)', '351.00'],
+  ['Профнастил НС20-1100 оцинкованный', '1100 (1150)', '0,7', 'Zn (цинк)', '426.00'],
+  ['Профнастил НС20-1100 полимерный', '1100 (1150)', '0,65', 'любой по RAL', '465.00'],
+  ['Профнастил НС20-1100 полимерный', '1100 (1150)', '0,7', 'любой по RAL', '488.00'],
+  ['Профнастил НС44-1000 оцинкованный', '1000 (1047)', '0,4', 'Zn (цинк)', '307.00'],
+  ['Профнастил НС44-1000 оцинкованный', '1000 (1047)', '0,5', 'Zn (цинк)', '350.00'],
+  ['Профнастил НС44-1000 оцинкованный', '1000 (1047)', '0,6', 'Zn (цинк)', '413.00'],
+  ['Профнастил НС44-1000 оцинкованный', '1000 (1047)', '0,65', 'Zn (цинк)', '443.00'],
+  ['Профнастил НС44-1000 оцинкованный', '1000 (1047)', '0,75', 'Zn (цинк)', '506.00'],
+  ['Профнастил НС44-1000 полимерный', '1000 (1047)', '0,4', 'любой по RAL', '355.00'],
+  ['Профнастил НС44-1000 полимерный', '1000 (1047)', '0,55', 'любой по RAL', '445.00'],
+  ['Профнастил НС44-1000 полимерный', '1000 (1047)', '0,65', 'любой по RAL', '511.00'],
+  ['Профнастил НС44-1000 полимерный', '1000 (1047)', '0,8', 'любой по RAL', '597.00'],
+  ['Профнастил НС35-1000 полимерный', '1000 (1060)', '0,45', 'любой по RAL', '373.00'],
+  ['Профнастил НС35-1000 полимерный', '1000 (1060)', '0,55', 'любой по RAL', '439.00'],
+  ['Профнастил НС35-1000 полимерный', '1000 (1060)', '0,65', 'любой по RAL', '505.00'],
+  ['Профнастил НС35-1000 полимерный', '1000 (1060)', '0,75', 'любой по RAL', '576.00'],
+];
+
+// Таблицы массы: наименование, ширина общая/полезная, толщина стали, масса 1м.пог., масса 1м.кв. общей S, масса 1м.кв.
+const MASS_C8 = [
+  ['Профнастил заборный оцинкованный окрашенный', '1200/1150', '0,4', '4,4', '3,6', '3,8'],
+  ['Профнастил заборный оцинкованный', '1200/1150', '0,4', '4,4', '3,6', '3,8'],
+  ['Профнастил заборный оцинкованный окрашенный', '1200/1150', '0,45', '4,7', '3,9', '4,0'],
+  ['Профнастил заборный оцинкованный', '1200/1150', '0,45', '4,7', '3,91', '4,0'],
+  ['Профнастил заборный оцинкованный окрашенный', '1200/1150', '0,5', '5,24', '4,3', '4,5'],
+  ['Профнастил заборный оцинкованный', '1200/1150', '0,5', '5,24', '4,3', '4,5'],
+  ['Профнастил заборный оцинкованный', '1200/1150', '0,55', '5,76', '4,8', '5'],
+  ['Профнастил заборный оцинкованный окрашенный', '1200/1150', '0,7', '7,2', '6', '6,2'],
+  ['Профнастил заборный оцинкованный', '1200/1150', '0,7', '7,2', '6', '6,2'],
+];
+
+const MASS_C20 = [
+  ['Профнастил кровельный оцинкованный окрашенный', '1150/1050', '0,4', '4,4', '3,8260869565', '4,1'],
+  ['Профнастил кровельный оцинкованный', '1150/1050', '0,4', '4,4', '3,8260869565', '4,1'],
+  ['Профнастил кровельный оцинкованный окрашенный', '1150/1050', '0,45', '4,7', '4,0869565217', '4,4'],
+  ['Профнастил кровельный оцинкованный', '1150/1050', '0,45', '4,7', '4,0869565217', '4,4'],
+  ['Профнастил кровельный оцинкованный окрашенный', '1150/1050', '0,5', '5,24', '4,5565217391', '4,9'],
+  ['Профнастил кровельный оцинкованный', '1150/1050', '0,5', '5,24', '4,5565217391', '4,9'],
+  ['Профнастил кровельный оцинкованный', '1150/1050', '0,55', '5,76', '5,0086956522', '5,4'],
+  ['Профнастил кровельный оцинкованный окрашенный', '1150/1050', '0,7', '7,2', '6,2608695652', '6,8'],
+  ['Профнастил кровельный оцинкованный', '1150/1050', '0,7', '7,2', '6,2608695652', '6,8'],
+];
+
+const MASS_C21 = [
+  ['Профнастил С21 оцинкованный окрашенный', '1051/1000', '0,4', '4,4', '4,186489058', '4,4'],
+  ['Профнастил С21 оцинкованный', '1051/1000', '0,4', '4,4', '4,186489058', '4,4'],
+  ['Профнастил С21 оцинкованный окрашенный', '1051/1000', '0,45', '4,7', '4,4719314938', '4,7'],
+  ['Профнастил С21 оцинкованный', '1051/1000', '0,45', '4,7', '4,4719314938', '4,7'],
+  ['Профнастил С21 оцинкованный окрашенный', '1051/1000', '0,5', '5,24', '4,9857278782', '5,24'],
+  ['Профнастил С21 оцинкованный', '1051/1000', '0,5', '5,24', '4,9857278782', '5,24'],
+  ['Профнастил С21 оцинкованный окрашенный', '1051/1000', '0,55', '5,76', '5,4804947669', '5,76'],
+  ['Профнастил С21 оцинкованный', '1051/1000', '0,55', '5,76', '5,4804947669', '5,76'],
+  ['Профнастил С21 оцинкованный окрашенный', '1051/1000', '0,7', '7,2', '6,8506184586', '7,2'],
+  ['Профнастил С21 оцинкованный', '1051/1000', '0,7', '7,2', '6,8506184586', '7,2'],
+  ['Профнастил С21 оцинкованный', '1051/1000', '0,8', '8,15', '7,7545195052', '8,15'],
+];
+
+const MASS_HEADERS = [
+  'НАИМЕНОВАНИЕ',
+  'ШИРИНА ОБЩАЯ/ ПОЛЕЗНАЯ,ММ',
+  'ТОЛЩИНА СТАЛИ,ММ',
+  'МАССА 1М.ПОГ.',
+  'МАССА 1М.КВ. ОБЩЕЙ S',
+  'МАССА 1М.КВ.',
+];
+
+function MassTable({ title, rows }: { title: string; rows: string[][] }) {
+  return (
+    <section>
+      <h2 className="font-heading font-bold text-2xl mb-6">{title}</h2>
+      <div className="bg-white border border-[hsl(var(--border))] rounded-lg overflow-x-auto">
+        <table className="w-full text-sm min-w-[760px]">
+          <thead>
+            <tr className="border-b border-[hsl(var(--border))] bg-[hsl(var(--muted))]/50">
+              {MASS_HEADERS.map((h) => (
+                <th key={h} className="text-left px-5 py-3 font-semibold text-xs uppercase tracking-wide whitespace-pre-line">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i} className={i !== rows.length - 1 ? 'border-b border-[hsl(var(--border))]' : ''}>
+                {r.map((cell, j) => (
+                  <td key={j} className={`px-5 py-3 ${j === 0 ? 'font-medium' : ''}`}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 export default function Profnastil() {
   return (
     <>
@@ -13,26 +117,43 @@ export default function Profnastil() {
         </div>
       </div>
 
+      {/* Фото профнастила */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+        <img
+          src={IMG}
+          alt="Профнастил"
+          loading="lazy"
+          decoding="async"
+          className="w-full max-w-4xl mx-auto rounded-lg border border-[hsl(var(--border))] object-cover"
+        />
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-16">
+        {/* Каталог с ценами */}
         <section>
-          <h2 className="font-heading font-bold text-2xl mb-6">Профили и применение</h2>
-          <div className="bg-white border border-[hsl(var(--border))] rounded-lg overflow-hidden">
-            <table className="w-full text-sm">
+          <h2 className="font-heading font-bold text-2xl mb-2">Каталог профнастила:</h2>
+          <p className="text-sm text-[hsl(var(--muted-foreground))] mb-6">
+            до 200 пог.м · от 201 до 500 пог.м · от 501 до 1000 пог.м
+          </p>
+          <div className="bg-white border border-[hsl(var(--border))] rounded-lg overflow-x-auto">
+            <table className="w-full text-sm min-w-[720px]">
               <thead>
                 <tr className="border-b border-[hsl(var(--border))] bg-[hsl(var(--muted))]/50">
-                  <th className="text-left px-6 py-3 font-medium">Профиль</th>
-                  <th className="text-left px-6 py-3 font-medium">Высота волны</th>
-                  <th className="text-left px-6 py-3 font-medium">Толщина</th>
-                  <th className="text-left px-6 py-3 font-medium">Применение</th>
+                  <th className="text-left px-5 py-3 font-semibold text-xs uppercase tracking-wide">Наименование</th>
+                  <th className="text-left px-5 py-3 font-semibold text-xs uppercase tracking-wide">Ширина полезная (общая), мм</th>
+                  <th className="text-left px-5 py-3 font-semibold text-xs uppercase tracking-wide">Толщина, мм</th>
+                  <th className="text-left px-5 py-3 font-semibold text-xs uppercase tracking-wide">Цвет</th>
+                  <th className="text-left px-5 py-3 font-semibold text-xs uppercase tracking-wide">Цена, руб м²</th>
                 </tr>
               </thead>
               <tbody>
-                {siteData.profnastil.profiles.map((p, i) => (
-                  <tr key={p.name} className={i !== siteData.profnastil.profiles.length - 1 ? 'border-b border-[hsl(var(--border))]' : ''}>
-                    <td className="px-6 py-4 font-semibold">{p.name}</td>
-                    <td className="px-6 py-4">{p.height}</td>
-                    <td className="px-6 py-4">{p.thickness}</td>
-                    <td className="px-6 py-4">{p.use}</td>
+                {CATALOG.map((r, i) => (
+                  <tr key={i} className={i !== CATALOG.length - 1 ? 'border-b border-[hsl(var(--border))]' : ''}>
+                    <td className="px-5 py-3 font-medium">{r[0]}</td>
+                    <td className="px-5 py-3">{r[1]}</td>
+                    <td className="px-5 py-3">{r[2]}</td>
+                    <td className="px-5 py-3">{r[3]}</td>
+                    <td className="px-5 py-3">{r[4]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -40,22 +161,11 @@ export default function Profnastil() {
           </div>
         </section>
 
-        <section className="bg-white border border-[hsl(var(--border))] rounded-lg p-6 lg:p-8">
-          <h2 className="font-heading font-bold text-xl mb-4">Покрытия</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {[
-              { title: 'Оцинкованный', desc: 'Экономичный вариант для технических построек и временных сооружений' },
-              { title: 'Полимерное покрытие', desc: 'Декоративная окраска в любой цвет RAL, гарантия до 15 лет' },
-              { title: 'Декоративный', desc: 'Текстуры «под дерево», «под камень», «под кирпич» для фасадов' },
-            ].map((c) => (
-              <div key={c.title} className="p-4 bg-[hsl(var(--muted))]/50 rounded-lg">
-                <h3 className="font-medium mb-1">{c.title}</h3>
-                <p className="text-sm text-[hsl(var(--muted-foreground))]">{c.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
+        <MassTable title="ПРОФНАСТИЛ ЗАБОРНЫЙ С8" rows={MASS_C8} />
+        <MassTable title="ПРОФНАСТИЛ КРОВЕЛЬНЫЙ С20" rows={MASS_C20} />
+        <MassTable title="ПРОФНАСТИЛ С21" rows={MASS_C21} />
       </div>
+
       <Recommendations exclude="/profnastil" />
     </>
   );

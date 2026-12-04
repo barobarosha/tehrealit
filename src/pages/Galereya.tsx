@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { siteData } from '../data/content';
 import Recommendations from '../components/Recommendations';
 
-const categories = ['Все', 'Фасадные кассеты', 'АКК', 'Профнастил', 'Доборные элементы', 'Порошковая покраска'];
+const categories = ['Все', 'Фасадные кассеты', 'АКП', 'Профнастил', 'Доборные элементы', 'Порошковая покраска'];
 
 export default function Galereya() {
   const [filter, setFilter] = useState('Все');

@@ -45,9 +45,9 @@ const CARDS = [
   { title: 'Наша Галерея', image: img('galereya.jpg'), link: '/galereya' },
   { title: 'Профнастил', image: img('profnastil.jpg'), link: '/profnastil' },
   { title: 'Доборные элементы', image: img('dobor.jpg'), link: '/dobornye-elementy' },
-  { title: 'Корзины для кондиционеров', image: img('korziny.jpeg'), link: '/korziny-dlya-kondicionerov' },
-  { title: 'Алюминиевые Композитные Кассеты', image: img('akk.jpg'), link: '/alyuminievye-kompozitnye-kassety' },
   { title: 'Фасадные Кассеты', image: img('kassety.jpg'), link: '/fasadnye-kassety' },
+  { title: 'Корзины для кондиционеров', image: img('korziny.jpeg'), link: '/korziny-dlya-kondicionerov' },
+  { title: 'Алюминиевые Композитные Панели', image: img('akk.jpg'), link: '/alyuminievye-kompozitnye-kassety' },
   { title: 'Порошковая Покраска', image: img('pokraska.jpg'), link: '/poroshkovaya-pokraska' },
 ];
 
