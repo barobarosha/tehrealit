@@ -78,7 +78,6 @@ export default function PoroshkovayaPokraska() {
 
         {/* Базовая палитра */}
         <section className="max-w-4xl mx-auto">
-          <h2 className="font-heading font-bold text-2xl lg:text-3xl mb-6 text-center">Базовая палитра:</h2>
           <img
             src={PALITRA}
             alt="Базовая палитра RAL"

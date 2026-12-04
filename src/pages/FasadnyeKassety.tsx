@@ -224,6 +224,7 @@ export default function FasadnyeKassety() {
             <p>
               После окончательного придания требуемой формы, они поступают в цех порошковой покраски.
               Окрашивание осуществляют в любом цвете палитры RAL.
+            </p>
             <img
               src={import.meta.env.BASE_URL + 'images/fasadnye/palitra.jpg'}
               alt="Базовая палитра RAL"
