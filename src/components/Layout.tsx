@@ -1,6 +1,6 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { Phone, Mail, Clock, MapPin, Menu, X, ChevronRight } from 'lucide-react';
+import { Phone, Mail, Clock, MapPin, Menu, X, ChevronRight, MessageCircle } from 'lucide-react';
 
 const navItems = [
   { label: 'Главная', path: '/' },
@@ -189,8 +189,8 @@ export default function Layout() {
                 </li>
                 <li>
                   <a href="https://wa.me/79663274477" className="flex items-center gap-2 text-white/70 text-sm hover:text-[hsl(var(--tr-accent))] transition-colors">
-                    <Phone size={14} />
-                    +7 (966) 327-44-77
+                    <MessageCircle size={14} />
+                    +7 (966) 327-44-77 (WhatsApp)
                   </a>
                 </li>
                 <li>
