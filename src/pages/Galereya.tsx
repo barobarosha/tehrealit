@@ -2,13 +2,19 @@ import { useState } from 'react';
 import { siteData } from '../data/content';
 import Recommendations from '../components/Recommendations';
 
-const categories = ['Все', 'Фасадные кассеты', 'АКП', 'Профнастил', 'Доборные элементы', 'Порошковая покраска'];
+// СКОЛЬКО ФОТО В ПАПКЕ: файлы galereya_000.jpg ... galereya_(TOTAL-1).jpg
+// Если файлов 116 (000-115) — поменяйте 117 на 116
+const TOTAL = 117;
+const PAGE = 24; // сколько фото показывать за раз
+
+const IMAGES = Array.from({ length: TOTAL }, (_, i) => ({
+  src: import.meta.env.BASE_URL + `images/galereya/galereya_${String(i).padStart(3, '0')}.jpg`,
+  alt: `Выполненный объект — фото ${i + 1}`,
+}));
 
 export default function Galereya() {
-  const [filter, setFilter] = useState('Все');
-  const items = filter === 'Все'
-    ? siteData.gallery.items
-    : siteData.gallery.items.filter((i) => i.category === filter);
+  const [visible, setVisible] = useState(PAGE);
+  const shown = IMAGES.slice(0, visible);
 
   return (
     <>
@@ -20,40 +26,32 @@ export default function Galereya() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="flex flex-wrap gap-2 mb-8">
-          {categories.map((c) => (
-            <button
-              key={c}
-              onClick={() => setFilter(c)}
-              className={`px-4 py-2 rounded border text-sm font-medium transition-colors ${
-                filter === c
-                  ? 'bg-white text-[hsl(var(--foreground))] border-[hsl(var(--foreground))]/50'
-                  : 'bg-white text-[hsl(var(--foreground))] border-[hsl(var(--border))] hover:border-[hsl(var(--tr-accent))]'
-              }`}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {items.map((item) => (
-            <div key={item.id} className="bg-white border border-[hsl(var(--border))] rounded-lg overflow-hidden group">
-              <div className="aspect-[4/3] bg-[hsl(var(--muted))] flex items-center justify-center relative">
-                <div className="text-center">
-                  <div className="w-12 h-12 bg-[hsl(var(--muted))] border-2 border-dashed border-[hsl(var(--border))] rounded mx-auto mb-2" />
-                  <span className="text-xs text-[hsl(var(--muted-foreground))]">[ЗАГЛУШКА]</span>
-                </div>
-                <div className="absolute inset-0 bg-[hsl(var(--tr-dark))]/0 group-hover:bg-[hsl(var(--tr-dark))]/10 transition-colors" />
-              </div>
-              <div className="p-4">
-                <h3 className="font-heading font-medium text-base">{item.title}</h3>
-                <span className="text-xs text-[hsl(var(--muted-foreground))]">{item.category}</span>
-              </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {shown.map((img) => (
+            <div key={img.src} className="overflow-hidden rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--muted))]">
+              <img
+                src={img.src}
+                alt={img.alt}
+                loading="lazy"
+                decoding="async"
+                className="w-full aspect-[4/3] object-cover hover:scale-105 transition-transform duration-500"
+              />
             </div>
           ))}
         </div>
+
+        {visible < IMAGES.length && (
+          <div className="text-center mt-10">
+            <button
+              onClick={() => setVisible((v) => Math.min(v + PAGE, IMAGES.length))}
+              className="bg-white border border-[hsl(var(--foreground))]/40 text-[hsl(var(--foreground))] px-8 py-3 font-semibold rounded hover:border-[hsl(var(--foreground))] transition-colors"
+            >
+              Показать ещё
+            </button>
+          </div>
+        )}
       </div>
+
       <Recommendations exclude="/galereya" />
     </>
   );
