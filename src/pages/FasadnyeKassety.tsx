@@ -102,7 +102,7 @@ function CassetteCard({ card, onOrder }: { card: CatalogCard; onOrder: () => voi
 
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-4">
           <span className="font-heading font-bold text-3xl text-[hsl(var(--foreground))]">{formatPrice(price)}</span>
-          <span className="text-xs text-[hsl(var(--muted-foreground))]">за 1 штуку · любой цвет по RAL</span>
+          <span className="text-xs text-[hsl(var(--muted-foreground))]">за 1 м² · любой цвет по RAL</span>
         </div>
 
         {/* Панель опций */}

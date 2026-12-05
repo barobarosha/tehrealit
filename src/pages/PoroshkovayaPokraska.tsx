@@ -4,6 +4,12 @@ import Recommendations from '../components/Recommendations';
 
 const PALITRA = import.meta.env.BASE_URL + 'images/fasadnye/palitra.jpg';
 
+// Фото порошковой покраски
+const POROSHOK_IMAGES = Array.from({ length: 4 }, (_, i) => ({
+  src: import.meta.env.BASE_URL + `images/pokraska/Poroshok_${i + 1}.JPG`,
+  alt: `Порошковая покраска — фото ${i + 1}`,
+}));
+
 export default function PoroshkovayaPokraska() {
   return (
     <>
@@ -85,6 +91,23 @@ export default function PoroshkovayaPokraska() {
             decoding="async"
             className="w-full rounded-lg border border-[hsl(var(--border))]"
           />
+        </section>
+
+        <section>
+          <h2 className="font-heading font-bold text-2xl mb-6">Наши работы</h2>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {POROSHOK_IMAGES.map((img) => (
+              <div key={img.src} className="overflow-hidden rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--muted))]">
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full aspect-[4/3] object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+            ))}
+          </div>
         </section>
 
         <section>

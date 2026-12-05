@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Ruler } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Ruler } from 'lucide-react';
 import { siteData } from '../data/content';
 import ContactModal from '../components/ContactModal';
 import Recommendations from '../components/Recommendations';
@@ -8,22 +8,17 @@ const formatPrice = (value: number) => `${value.toLocaleString('ru-RU')} р.`;
 
 type CardData = {
   name: string;
-  prices: Record<string, number>;
-  image: string;
-  thicknesses: string[];
-  sizeLabel: string;
-  sizes: string[];
+  price: number;
+  images: string[];
 };
 
 export default function KorzinyDlyaKondicionerov() {
   const card: CardData = siteData.korziny.card;
-  const [thickness, setThickness] = useState(card.thicknesses[0]);
-  const [size, setSize] = useState(card.sizes[0]);
+  const [slide, setSlide] = useState(0);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-
-  // Цена зависит от выбранной толщины металла
-  const price = card.prices[thickness] ?? card.prices[card.thicknesses[0]];
+  const prevSlide = () => setSlide((s) => (s - 1 + card.images.length) % card.images.length);
+  const nextSlide = () => setSlide((s) => (s + 1) % card.images.length);
 
   return (
     <>
@@ -40,83 +35,64 @@ export default function KorzinyDlyaKondicionerov() {
         {/* Карточка товара */}
         <div className="max-w-5xl mx-auto">
           <div className="bg-white border border-[hsl(var(--border))] rounded-lg overflow-hidden flex flex-col md:flex-row">
-            {/* Фото слева */}
-            <div className="md:w-2/5 lg:w-1/3 shrink-0 bg-[hsl(var(--muted))]">
-              <img
-                src={card.image}
-                alt={card.name}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover aspect-square md:aspect-auto"
-              />
+            {/* Карусель фото слева */}
+            <div className="md:w-2/5 lg:w-1/3 shrink-0 bg-[hsl(var(--muted))] flex flex-col">
+              <div className="relative flex-1">
+                <img
+                  src={card.images[slide]}
+                  alt={card.name}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover aspect-square md:aspect-auto"
+                />
+                <button
+                  onClick={prevSlide}
+                  aria-label="Предыдущее фото"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/90 border border-[hsl(var(--border))] rounded-full flex items-center justify-center hover:border-[hsl(var(--foreground))]/40 transition-colors"
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <button
+                  onClick={nextSlide}
+                  aria-label="Следующее фото"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/90 border border-[hsl(var(--border))] rounded-full flex items-center justify-center hover:border-[hsl(var(--foreground))]/40 transition-colors"
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+              <div className="flex justify-center gap-1.5 py-3">
+                {card.images.map((img, i) => (
+                  <button
+                    key={img}
+                    onClick={() => setSlide(i)}
+                    aria-label={`Фото ${i + 1}`}
+                    className={`w-2 h-2 rounded-full transition-colors ${
+                      i === slide ? 'bg-[hsl(var(--foreground))]' : 'bg-[hsl(var(--border))] hover:bg-[hsl(var(--foreground))]/40'
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
 
-            {/* Контент и опции справа */}
+            {/* Контент справа */}
             <div className="flex-1 p-5 lg:p-6 flex flex-col">
               <h3 className="font-heading font-semibold text-lg lg:text-xl leading-snug mb-2">{card.name}</h3>
 
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-4">
-                <span className="font-heading font-bold text-3xl text-[hsl(var(--foreground))]">{formatPrice(price)}</span>
-                <span className="text-xs text-[hsl(var(--muted-foreground))]">за 1 м² · любой цвет по RAL</span>
+                <span className="font-heading font-bold text-3xl text-[hsl(var(--foreground))]">{formatPrice(card.price)}</span>
+                <span className="text-xs text-[hsl(var(--muted-foreground))]">за 1 штуку · любой цвет по RAL</span>
               </div>
 
-              {/* Панель опций */}
-              <div className="rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--muted))]/50 p-4">
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <div className="text-xs uppercase tracking-wider text-[hsl(var(--muted-foreground))] mb-2">
-                      Толщина металла, мм
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {card.thicknesses.map((t) => (
-                        <button
-                          key={t}
-                          onClick={() => setThickness(t)}
-                          className={`px-3 py-1 rounded-full text-sm transition-colors ${
-                            thickness === t
-                              ? 'bg-[hsl(var(--tr-accent))] font-semibold border border-transparent'
-                              : 'bg-white border border-[hsl(var(--border))] hover:border-[hsl(var(--foreground))]/40'
-                          }`}
-                        >
-                          {t}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-xs uppercase tracking-wider text-[hsl(var(--muted-foreground))] mb-2">
-                      {card.sizeLabel}
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {card.sizes.map((s) => (
-                        <button
-                          key={s}
-                          onClick={() => setSize(s)}
-                          className={`px-3 py-1 rounded-full text-sm transition-colors ${
-                            size === s
-                              ? 'bg-[hsl(var(--tr-accent))] font-semibold border border-transparent'
-                              : 'bg-white border border-[hsl(var(--border))] hover:border-[hsl(var(--foreground))]/40'
-                          }`}
-                        >
-                          {s}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Details (expandable) */}
               {detailsOpen && (
-                <div className="text-sm text-[hsl(var(--muted-foreground))] border-t border-[hsl(var(--border))] mt-4 pt-3">
-                  Материал — оцинкованная сталь, толщина {thickness} мм, размер {size}. Перфорация обеспечивает
-                  вентиляцию наружного блока. Порошковая окраска в любой цвет по каталогу RAL. Срок изготовления —
-                  от 5 рабочих дней.
+                <div className="text-sm text-[hsl(var(--muted-foreground))] border-t border-[hsl(var(--border))] mt-1 pt-3 mb-3">
+                  Корзина изготовлена из оцинкованной стали с перфорацией для вентиляции наружного блока.
+                  Скрывает кондиционер, защищает от осадков и механических повреждений. Порошковая окраска
+                  в любой цвет по каталогу RAL — в тон фасада. Съёмная панель для обслуживания оборудования.
+                  Срок изготовления — от 5 рабочих дней.
                 </div>
               )}
 
-              {/* Кнопки */}
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-auto flex flex-wrap gap-2 pt-2">
                 <button
                   onClick={() => setDetailsOpen(!detailsOpen)}
                   className="bg-white border border-[hsl(var(--border))] text-[hsl(var(--foreground))] px-5 py-2.5 text-sm font-medium tracking-wide rounded hover:bg-[hsl(var(--muted))] transition-colors"
