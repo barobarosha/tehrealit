@@ -53,13 +53,7 @@ const PRICE_OPTIONS = [
     image: import.meta.env.BASE_URL + 'images/fasadnye/2.jpg',
     alt: 'Фасадная кассета зеленая',
   },
-  {
-    price: 'От 2790.00 р/м2',
-    text: 'Цена за фасад-комплект с подсистемой, используется на типовых проектах',
-    note: '',
-    image: null,
-    alt: '',
-  },
+
 ];
 
 function SquareList({ items }: { items: string[] }) {
@@ -225,6 +219,7 @@ export default function FasadnyeKassety() {
               После окончательного придания требуемой формы, они поступают в цех порошковой покраски.
               Окрашивание осуществляют в любом цвете палитры RAL.
             </p>
+            <p className="font-semibold text-center">Базовая палитра:</p>
             <img
               src={import.meta.env.BASE_URL + 'images/fasadnye/palitra.jpg'}
               alt="Базовая палитра RAL"
