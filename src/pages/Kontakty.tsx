@@ -111,14 +111,14 @@ export default function Kontakty() {
           {/* Map placeholder */}
           <div className="bg-white border border-[hsl(var(--border))] rounded-lg p-6">
             <h2 className="font-heading font-semibold text-xl mb-4">Как нас найти</h2>
-            <div className="aspect-[4/3] bg-[hsl(var(--muted))] rounded-lg flex items-center justify-center">
-              <div className="text-center">
-                <MapPin size={32} className="mx-auto mb-2 text-[hsl(var(--muted-foreground))]" />
-                <p className="text-sm text-[hsl(var(--muted-foreground))]">[ЗАГЛУШКА: Яндекс.Карты]</p>
-                <p className="text-xs text-[hsl(var(--muted-foreground))] mt-1">
-                  г. Москва, ул. 1-я Напрудная, д. 9, кв. 131
-                </p>
-              </div>
+            <div className="aspect-[4/3] rounded-lg overflow-hidden border border-[hsl(var(--border))]">
+              <iframe
+                src="https://yandex.ru/map-widget/v1/?ll=37.690183%2C55.878728&z=16&pt=37.690183%2C55.878728%2Cpm2rdm"
+                className="w-full h-full border-0"
+                loading="lazy"
+                title="Карта проезда: г. Москва, ул. 1-я Напрудная, д. 9"
+                allowFullScreen
+              />
             </div>
             <p className="text-sm text-[hsl(var(--muted-foreground))] mt-4">
               До нас можно добраться на общественном транспорте от станции метро «Бабушкинская» или «Медведково».
