@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import Recommendations from '../components/Recommendations';
+import Lightbox from '../components/Lightbox';
 
 const MONTAZH_IMAGES = Array.from({ length: 13 }, (_, i) => ({
   src: import.meta.env.BASE_URL + `images/montazh/montaj_${i + 1}.JPG`,
@@ -6,6 +8,8 @@ const MONTAZH_IMAGES = Array.from({ length: 13 }, (_, i) => ({
 }));
 
 export default function MontazhnyeRaboty() {
+  const [lightbox, setLightbox] = useState<number | null>(null);
+
   return (
     <>
       <div className="bg-[hsl(var(--muted))] py-12 lg:py-16">
@@ -33,8 +37,13 @@ export default function MontazhnyeRaboty() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <h2 className="font-heading font-bold text-2xl mb-6">Фото с объектов</h2>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {MONTAZH_IMAGES.map((img) => (
-            <div key={img.src} className="overflow-hidden rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--muted))]">
+          {MONTAZH_IMAGES.map((img, i) => (
+            <button
+              key={img.src}
+              onClick={() => setLightbox(i)}
+              aria-label={`Открыть фото ${i + 1}`}
+              className="overflow-hidden rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--muted))] text-left cursor-zoom-in"
+            >
               <img
                 src={img.src}
                 alt={img.alt}
@@ -42,10 +51,19 @@ export default function MontazhnyeRaboty() {
                 decoding="async"
                 className="w-full aspect-[4/3] object-cover hover:scale-105 transition-transform duration-500"
               />
-            </div>
+            </button>
           ))}
         </div>
       </div>
+
+      {lightbox !== null && (
+        <Lightbox
+          images={MONTAZH_IMAGES}
+          index={lightbox}
+          onClose={() => setLightbox(null)}
+          onIndexChange={setLightbox}
+        />
+      )}
 
       <Recommendations exclude="/montazhnye-raboty" />
     </>
