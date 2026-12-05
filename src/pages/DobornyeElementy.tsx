@@ -8,7 +8,7 @@ const formatPrice = (value: number) => `${value.toLocaleString('ru-RU')} р.`;
 
 // Фото доборного элемента
 const CARD_IMAGES = [
-  { src: import.meta.env.BASE_URL + 'images/home/dobor.jpg', alt: 'Фасонные элементы из оцинкованной стали' },
+  { src: import.meta.env.BASE_URL + 'images/dobornye/dobor_2.JPG', alt: 'Фасонные элементы из оцинкованной стали' },
 ];
 
 type CardData = {
