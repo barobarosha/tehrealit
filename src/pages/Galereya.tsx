@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { siteData } from '../data/content';
 import Recommendations from '../components/Recommendations';
+import Lightbox from '../components/Lightbox';
 
 // СКОЛЬКО ФОТО В ПАПКЕ: файлы galereya_000.jpg ... galereya_(TOTAL-1).jpg
 // Если файлов 116 (000-115) — поменяйте 117 на 116
@@ -14,6 +15,7 @@ const IMAGES = Array.from({ length: TOTAL }, (_, i) => ({
 
 export default function Galereya() {
   const [visible, setVisible] = useState(PAGE);
+  const [lightbox, setLightbox] = useState<number | null>(null);
   const shown = IMAGES.slice(0, visible);
 
   return (
@@ -27,8 +29,13 @@ export default function Galereya() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {shown.map((img) => (
-            <div key={img.src} className="overflow-hidden rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--muted))]">
+          {shown.map((img, i) => (
+            <button
+              key={img.src}
+              onClick={() => setLightbox(i)}
+              aria-label={`Открыть фото ${i + 1}`}
+              className="overflow-hidden rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--muted))] text-left cursor-zoom-in"
+            >
               <img
                 src={img.src}
                 alt={img.alt}
@@ -36,7 +43,7 @@ export default function Galereya() {
                 decoding="async"
                 className="w-full aspect-[4/3] object-cover hover:scale-105 transition-transform duration-500"
               />
-            </div>
+            </button>
           ))}
         </div>
 
@@ -51,6 +58,15 @@ export default function Galereya() {
           </div>
         )}
       </div>
+
+      {lightbox !== null && (
+        <Lightbox
+          images={IMAGES}
+          index={lightbox}
+          onClose={() => setLightbox(null)}
+          onIndexChange={setLightbox}
+        />
+      )}
 
       <Recommendations exclude="/galereya" />
     </>

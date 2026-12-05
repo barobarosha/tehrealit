@@ -2,17 +2,13 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { siteData } from '../data/content';
 import ContactModal from '../components/ContactModal';
-import Recommendations from '../components/Recommendations';
+import Lightbox from '../components/Lightbox';
 
 const formatPrice = (value: number) => `${value.toLocaleString('ru-RU')} р.`;
 
-// Фото доборных элементов для карусели
-const CAROUSEL_IMAGES = [
-  { src: import.meta.env.BASE_URL + 'images/dobornye/Добор_1.png', alt: 'Отлив из оцинкованной стали' },
-  { src: import.meta.env.BASE_URL + 'images/dobornye/Добор_2.png', alt: 'Планка примыкания Z-образная' },
-  { src: import.meta.env.BASE_URL + 'images/dobornye/Добор_3.png', alt: 'Планка ендовы' },
-  { src: import.meta.env.BASE_URL + 'images/dobornye/Добор_4.png', alt: 'Парапетная крышка' },
-  { src: import.meta.env.BASE_URL + 'images/dobornye/Добор_5.png', alt: 'Угол наружный' },
+// Фото доборного элемента
+const CARD_IMAGES = [
+  { src: import.meta.env.BASE_URL + 'images/home/dobor.jpg', alt: 'Фасонные элементы из оцинкованной стали' },
 ];
 
 type CardData = {
@@ -31,8 +27,9 @@ export default function DobornyeElementy() {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [slide, setSlide] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
-  const prevSlide = () => setSlide((s) => (s - 1 + CAROUSEL_IMAGES.length) % CAROUSEL_IMAGES.length);
-  const nextSlide = () => setSlide((s) => (s + 1) % CAROUSEL_IMAGES.length);
+  const [lightbox, setLightbox] = useState<number | null>(null);
+  const prevSlide = () => setSlide((s) => (s - 1 + CARD_IMAGES.length) % CARD_IMAGES.length);
+  const nextSlide = () => setSlide((s) => (s + 1) % CARD_IMAGES.length);
 
   // Цена зависит от выбранной толщины металла
   const price = card.prices[thickness] ?? card.prices[card.thicknesses[0]];
@@ -49,46 +46,58 @@ export default function DobornyeElementy() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        {/* Карточка: карусель слева, опции справа */}
+        {/* Карточка: фото слева, опции справа */}
         <div className="max-w-4xl mx-auto">
           <div className="bg-white border border-[hsl(var(--border))] rounded-lg overflow-hidden flex flex-col md:flex-row">
-            {/* Карусель слева */}
+            {/* Фото слева (клик — полный размер) */}
             <div className="md:w-2/5 shrink-0 bg-[hsl(var(--muted))] flex flex-col">
               <div className="relative flex-1">
-                <img
-                  src={CAROUSEL_IMAGES[slide].src}
-                  alt={CAROUSEL_IMAGES[slide].alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover aspect-[4/3] md:aspect-auto"
-                />
                 <button
-                  onClick={prevSlide}
-                  aria-label="Предыдущее фото"
-                  className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/90 border border-[hsl(var(--border))] rounded-full flex items-center justify-center hover:border-[hsl(var(--foreground))]/40 transition-colors"
+                  onClick={() => setLightbox(slide)}
+                  aria-label="Открыть фото в полном размере"
+                  className="block w-full h-full cursor-zoom-in"
                 >
-                  <ChevronLeft size={16} />
-                </button>
-                <button
-                  onClick={nextSlide}
-                  aria-label="Следующее фото"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/90 border border-[hsl(var(--border))] rounded-full flex items-center justify-center hover:border-[hsl(var(--foreground))]/40 transition-colors"
-                >
-                  <ChevronRight size={16} />
-                </button>
-              </div>
-              <div className="flex justify-center gap-1.5 py-3">
-                {CAROUSEL_IMAGES.map((img, i) => (
-                  <button
-                    key={img.src}
-                    onClick={() => setSlide(i)}
-                    aria-label={`Фото ${i + 1}`}
-                    className={`w-2 h-2 rounded-full transition-colors ${
-                      i === slide ? 'bg-[hsl(var(--foreground))]' : 'bg-[hsl(var(--border))] hover:bg-[hsl(var(--foreground))]/40'
-                    }`}
+                  <img
+                    src={CARD_IMAGES[slide].src}
+                    alt={CARD_IMAGES[slide].alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover aspect-[4/3] md:aspect-auto"
                   />
-                ))}
+                </button>
+                {CARD_IMAGES.length > 1 && (
+                  <>
+                    <button
+                      onClick={prevSlide}
+                      aria-label="Предыдущее фото"
+                      className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/90 border border-[hsl(var(--border))] rounded-full flex items-center justify-center hover:border-[hsl(var(--foreground))]/40 transition-colors"
+                    >
+                      <ChevronLeft size={16} />
+                    </button>
+                    <button
+                      onClick={nextSlide}
+                      aria-label="Следующее фото"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/90 border border-[hsl(var(--border))] rounded-full flex items-center justify-center hover:border-[hsl(var(--foreground))]/40 transition-colors"
+                    >
+                      <ChevronRight size={16} />
+                    </button>
+                  </>
+                )}
               </div>
+              {CARD_IMAGES.length > 1 && (
+                <div className="flex justify-center gap-1.5 py-3">
+                  {CARD_IMAGES.map((img, i) => (
+                    <button
+                      key={img.src}
+                      onClick={() => setSlide(i)}
+                      aria-label={`Фото ${i + 1}`}
+                      className={`w-2 h-2 rounded-full transition-colors ${
+                        i === slide ? 'bg-[hsl(var(--foreground))]' : 'bg-[hsl(var(--border))] hover:bg-[hsl(var(--foreground))]/40'
+                      }`}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Контент и опции справа */}
@@ -187,8 +196,16 @@ export default function DobornyeElementy() {
         </div>
       </div>
 
+      {lightbox !== null && (
+        <Lightbox
+          images={CARD_IMAGES}
+          index={lightbox}
+          onClose={() => setLightbox(null)}
+          onIndexChange={setLightbox}
+        />
+      )}
+
       <ContactModal open={modalOpen} onClose={() => setModalOpen(false)} />
-      <Recommendations exclude="/dobornye-elementy" />
     </>
   );
 }

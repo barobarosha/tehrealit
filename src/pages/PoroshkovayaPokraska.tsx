@@ -1,6 +1,8 @@
 import { Check, Flame } from 'lucide-react';
 import { siteData } from '../data/content';
 import Recommendations from '../components/Recommendations';
+import Lightbox from '../components/Lightbox';
+import { useState } from 'react';
 
 const PALITRA = import.meta.env.BASE_URL + 'images/fasadnye/palitra.jpg';
 
@@ -11,6 +13,8 @@ const POROSHOK_IMAGES = Array.from({ length: 4 }, (_, i) => ({
 }));
 
 export default function PoroshkovayaPokraska() {
+  const [lightbox, setLightbox] = useState<number | null>(null);
+
   return (
     <>
       <div className="bg-[hsl(var(--muted))] py-12 lg:py-16">
@@ -84,6 +88,7 @@ export default function PoroshkovayaPokraska() {
 
         {/* Базовая палитра */}
         <section className="max-w-4xl mx-auto">
+          <h2 className="font-heading font-bold text-2xl lg:text-3xl mb-6 text-center">Базовая палитра:</h2>
           <img
             src={PALITRA}
             alt="Базовая палитра RAL"
@@ -96,8 +101,13 @@ export default function PoroshkovayaPokraska() {
         <section>
           <h2 className="font-heading font-bold text-2xl mb-6">Наши работы</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {POROSHOK_IMAGES.map((img) => (
-              <div key={img.src} className="overflow-hidden rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--muted))]">
+            {POROSHOK_IMAGES.map((img, i) => (
+              <button
+                key={img.src}
+                onClick={() => setLightbox(i)}
+                aria-label={`Открыть фото ${i + 1}`}
+                className="overflow-hidden rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--muted))] text-left cursor-zoom-in"
+              >
                 <img
                   src={img.src}
                   alt={img.alt}
@@ -105,7 +115,7 @@ export default function PoroshkovayaPokraska() {
                   decoding="async"
                   className="w-full aspect-[4/3] object-cover hover:scale-105 transition-transform duration-500"
                 />
-              </div>
+              </button>
             ))}
           </div>
         </section>
@@ -153,6 +163,15 @@ export default function PoroshkovayaPokraska() {
           </div>
         </section>
       </div>
+
+      {lightbox !== null && (
+        <Lightbox
+          images={POROSHOK_IMAGES}
+          index={lightbox}
+          onClose={() => setLightbox(null)}
+          onIndexChange={setLightbox}
+        />
+      )}
 
       <Recommendations exclude="/poroshkovaya-pokraska" />
     </>

@@ -8,6 +8,7 @@ const formatPrice = (value: number) => `${value.toLocaleString('ru-RU')} р.`;
 
 type CardData = {
   name: string;
+  dims: string;
   price: number;
   images: string[];
 };
@@ -82,6 +83,8 @@ export default function KorzinyDlyaKondicionerov() {
                 <span className="font-heading font-bold text-3xl text-[hsl(var(--foreground))]">{formatPrice(card.price)}</span>
                 <span className="text-xs text-[hsl(var(--muted-foreground))]">за 1 штуку · любой цвет по RAL</span>
               </div>
+
+              <p className="text-sm text-[hsl(var(--muted-foreground))] mb-4">Размеры: {card.dims}</p>
 
               {detailsOpen && (
                 <div className="text-sm text-[hsl(var(--muted-foreground))] border-t border-[hsl(var(--border))] mt-1 pt-3 mb-3">

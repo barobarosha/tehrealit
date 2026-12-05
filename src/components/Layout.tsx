@@ -10,6 +10,7 @@ const navItems = [
   { label: 'Профнастил', path: '/profnastil' },
   { label: 'Доборные элементы', path: '/dobornye-elementy' },
   { label: 'Корзины для кондиционеров', path: '/korziny-dlya-kondicionerov' },
+  { label: 'Монтажные работы', path: '/montazhnye-raboty' },
   { label: 'Галерея', path: '/galereya' },
   { label: 'Контакты', path: '/kontakty' },
 ];

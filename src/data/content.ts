@@ -175,7 +175,8 @@ export const siteData = {
   korziny: {
     title: 'Корзины для кондиционеров',
     card: {
-      name: 'Корзина для кондиционера В-800мм Г-560мм ш-1100мм',
+      name: 'Корзина для кондиционера',
+      dims: 'В-800мм Г-560мм ш-1100мм',
       price: 4300,
       images: [
         import.meta.env.BASE_URL + 'images/korziny/Korzina_1.JPG',
