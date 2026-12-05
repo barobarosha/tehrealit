@@ -1,4 +1,3 @@
-import { siteData } from '../data/content';
 import Recommendations from '../components/Recommendations';
 
 const MONTAZH_IMAGES = Array.from({ length: 13 }, (_, i) => ({
