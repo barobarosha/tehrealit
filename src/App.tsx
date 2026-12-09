@@ -2,7 +2,7 @@ import { Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import FasadnyeKassety from './pages/FasadnyeKassety';
-import AKK from './pages/AKK';
+import ProfilFasadny from './pages/ProfilFasadny';
 import PoroshkovayaPokraska from './pages/PoroshkovayaPokraska';
 import Profnastil from './pages/Profnastil';
 import DobornyeElementy from './pages/DobornyeElementy';
@@ -17,7 +17,7 @@ function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/fasadnye-kassety" element={<FasadnyeKassety />} />
-        <Route path="/alyuminievye-kompozitnye-kassety" element={<AKK />} />
+        <Route path="/profil-fasadny" element={<ProfilFasadny />} />
         <Route path="/poroshkovaya-pokraska" element={<PoroshkovayaPokraska />} />
         <Route path="/profnastil" element={<Profnastil />} />
         <Route path="/dobornye-elementy" element={<DobornyeElementy />} />

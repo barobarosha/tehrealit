@@ -113,16 +113,15 @@ export default function Kontakty() {
             <h2 className="font-heading font-semibold text-xl mb-4">Как нас найти</h2>
             <div className="aspect-[4/3] rounded-lg overflow-hidden border border-[hsl(var(--border))]">
               <iframe
-                src="https://yandex.ru/map-widget/v1/?ll=37.690183%2C55.878728&z=16&pt=37.690183%2C55.878728%2Cpm2rdm"
+                src="https://yandex.ru/map-widget/v1/?ll=37.665956%2C55.921470&z=16&pt=37.665956%2C55.921470%2Cpm2rdm"
                 className="w-full h-full border-0"
                 loading="lazy"
-                title="Карта проезда: г. Москва, ул. 1-я Напрудная, д. 9"
+                title="Карта проезда: Осташковское шоссе, д. 59, дер. Бородино"
                 allowFullScreen
               />
             </div>
             <p className="text-sm text-[hsl(var(--muted-foreground))] mt-4">
-              До нас можно добраться на общественном транспорте от станции метро «Бабушкинская» или «Медведково».
-              Предварительно договоритесь о визите по телефону.
+              Осташковское шоссе, д. 59, дер. Бородино. Предварительно договоритесь о визите по телефону.
             </p>
           </div>
         </div>

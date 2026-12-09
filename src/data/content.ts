@@ -8,7 +8,7 @@ export const siteData = {
       { number: '+7 (966) 327-44-77', label: 'WhatsApp', link: 'https://wa.me/79663274477', isWhatsApp: true },
     ],
     email: 'fasad14@bk.ru',
-    address: '129346, г. Москва, ул. 1-я Напрудная, д. 9, кв. 131',
+    address: 'Осташковское шоссе, д. 59, дер. Бородино',
     hours: 'Пн–Вс: 9:00 – 21:00',
   },
   hero: {
@@ -178,11 +178,7 @@ export const siteData = {
       name: 'Корзина для кондиционера',
       dims: 'В-800мм Г-560мм ш-1100мм',
       price: 4300,
-      images: [
-        import.meta.env.BASE_URL + 'images/korziny/Korzina_1.JPG',
-        import.meta.env.BASE_URL + 'images/korziny/Korzina_2.JPG',
-        import.meta.env.BASE_URL + 'images/korziny/Korzina_3.JPG',
-      ],
+      images: [import.meta.env.BASE_URL + 'images/home/korziny.jpeg'],
     },
     intro: `Наружный блок кондиционера портит вид фасада любого здания. Корзина для кондиционера — это декоративный металлический короб, который скрывает наружный блок, защищает его от осадков, прямого солнца и механических повреждений и при этом не мешает вентиляции и обслуживанию оборудования.
 

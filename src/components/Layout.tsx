@@ -5,7 +5,7 @@ import { Phone, Mail, Clock, MapPin, Menu, X, ChevronRight, MessageCircle } from
 const navItems = [
   { label: 'Главная', path: '/' },
   { label: 'Фасадные кассеты', path: '/fasadnye-kassety' },
-  { label: 'АКП', path: '/alyuminievye-kompozitnye-kassety' },
+  { label: 'Профиль фасадный', path: '/profil-fasadny' },
   { label: 'Покраска', path: '/poroshkovaya-pokraska' },
   { label: 'Профнастил', path: '/profnastil' },
   { label: 'Доборные элементы', path: '/dobornye-elementy' },

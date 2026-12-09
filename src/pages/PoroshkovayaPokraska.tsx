@@ -1,13 +1,13 @@
+import { useState } from 'react';
 import { Check, Flame } from 'lucide-react';
 import { siteData } from '../data/content';
 import Recommendations from '../components/Recommendations';
 import Lightbox from '../components/Lightbox';
-import { useState } from 'react';
 
 const PALITRA = import.meta.env.BASE_URL + 'images/fasadnye/palitra.jpg';
 
-// Фото порошковой покраски
-const POROSHOK_IMAGES = Array.from({ length: 4 }, (_, i) => ({
+// Фото порошковой покраски (6 штук)
+const POROSHOK_IMAGES = Array.from({ length: 6 }, (_, i) => ({
   src: import.meta.env.BASE_URL + `images/pokraska/Poroshok_${i + 1}.JPG`,
   alt: `Порошковая покраска — фото ${i + 1}`,
 }));
@@ -27,6 +27,29 @@ export default function PoroshkovayaPokraska() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-16">
+        {/* Наши работы */}
+        <section>
+          <h2 className="font-heading font-bold text-2xl mb-6">Наши работы</h2>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {POROSHOK_IMAGES.map((img, i) => (
+              <button
+                key={img.src}
+                onClick={() => setLightbox(i)}
+                aria-label={`Открыть фото ${i + 1}`}
+                className="overflow-hidden rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--muted))] text-left cursor-zoom-in"
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full aspect-[4/3] object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </button>
+            ))}
+          </div>
+        </section>
+
         {/* Разновидности порошковых красок */}
         <section className="max-w-4xl mx-auto space-y-6 text-[15px] leading-relaxed">
           <h2 className="font-heading font-bold text-2xl lg:text-3xl">Разновидности порошковых красок</h2>
@@ -98,28 +121,7 @@ export default function PoroshkovayaPokraska() {
           />
         </section>
 
-        <section>
-          <h2 className="font-heading font-bold text-2xl mb-6">Наши работы</h2>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            {POROSHOK_IMAGES.map((img, i) => (
-              <button
-                key={img.src}
-                onClick={() => setLightbox(i)}
-                aria-label={`Открыть фото ${i + 1}`}
-                className="overflow-hidden rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--muted))] text-left cursor-zoom-in"
-              >
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full aspect-[4/3] object-cover hover:scale-105 transition-transform duration-500"
-                />
-              </button>
-            ))}
-          </div>
-        </section>
-
+        {/* Технологический процесс */}
         <section>
           <h2 className="font-heading font-bold text-2xl mb-8">Технологический процесс</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -135,6 +137,7 @@ export default function PoroshkovayaPokraska() {
           </div>
         </section>
 
+        {/* Преимущества */}
         <section>
           <h2 className="font-heading font-bold text-2xl mb-6">Преимущества порошковой покраски</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -147,6 +150,7 @@ export default function PoroshkovayaPokraska() {
           </div>
         </section>
 
+        {/* Покрасочная камера */}
         <section className="bg-white border border-[hsl(var(--border))] rounded-lg p-6 lg:p-8">
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 bg-[hsl(var(--muted))] rounded-lg flex items-center justify-center shrink-0">

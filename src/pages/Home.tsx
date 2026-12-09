@@ -47,7 +47,7 @@ const CARDS = [
   { title: 'Доборные элементы', image: img('dobor.jpg'), link: '/dobornye-elementy' },
   { title: 'Фасадные Кассеты', image: img('kassety.jpg'), link: '/fasadnye-kassety' },
   { title: 'Корзины для кондиционеров', image: img('korziny.jpeg'), link: '/korziny-dlya-kondicionerov' },
-  { title: 'Алюминиевые Композитные Панели', image: img('akk.jpg'), link: '/alyuminievye-kompozitnye-kassety' },
+  { title: 'Профиль фасадный', image: '', link: '/profil-fasadny' },
   { title: 'Порошковая Покраска', image: img('pokraska.jpg'), link: '/poroshkovaya-pokraska' },
   { title: 'Монтажные работы', image: import.meta.env.BASE_URL + 'images/montazh/montaj_3.JPG', link: '/montazhnye-raboty' },
 ];
@@ -131,13 +131,19 @@ export default function Home() {
               className="group bg-white border border-[hsl(var(--border))] overflow-hidden hover:shadow-lg transition-shadow"
             >
               <div className="h-44 md:h-56 overflow-hidden">
-                <img
-                  src={c.image}
-                  alt={c.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
+                {c.image ? (
+                  <img
+                    src={c.image}
+                    alt={c.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-[hsl(var(--muted))] flex items-center justify-center text-sm text-[hsl(var(--muted-foreground))]">
+                    Фото скоро появится
+                  </div>
+                )}
               </div>
               <div className="py-4 px-3 text-center">
                 <h3 className="font-heading font-semibold text-base md:text-lg leading-snug group-hover:text-[hsl(var(--tr-accent))] group-hover:underline underline-offset-4 transition-colors">

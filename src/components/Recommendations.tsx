@@ -13,10 +13,10 @@ const ITEMS = [
     link: '/fasadnye-kassety',
   },
   {
-    title: 'Алюминиевые Композитные Панели',
-    text: 'Облицовка фасадов зданий плитами из композитов направлена на окончательное формирование архитектурного стиля и обеспечение высокой степени сохранности наружных поверхностей стен.',
-    image: img('akk.jpg'),
-    link: '/alyuminievye-kompozitnye-kassety',
+    title: 'Профиль фасадный',
+    text: 'П- и Г-образный профиль из оцинкованной стали для монтажа вентилируемых фасадов. Длина 2500 мм, толщина 1 мм, окраска в любой цвет RAL.',
+    image: '',
+    link: '/profil-fasadny',
   },
   {
     title: 'Порошковая Покраска',
@@ -85,13 +85,19 @@ export default function Recommendations({ exclude }: { exclude: string }) {
             className="group flex flex-col sm:flex-row bg-white border border-[hsl(var(--border))] rounded-lg overflow-hidden hover:shadow-lg transition-shadow"
           >
             <div className="sm:w-2/5 shrink-0 bg-[hsl(var(--muted))]">
-              <img
-                src={item.image}
-                alt={item.title}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover aspect-[4/3] sm:aspect-auto"
-              />
+              {item.image ? (
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover aspect-[4/3] sm:aspect-auto"
+                />
+              ) : (
+                <div className="w-full h-full aspect-[4/3] sm:aspect-auto flex items-center justify-center text-sm text-[hsl(var(--muted-foreground))]">
+                  Фото скоро появится
+                </div>
+              )}
             </div>
             <div className="flex-1 p-5 flex flex-col">
               <h3 className="font-heading font-bold text-lg leading-snug mb-3 self-start border-b-2 border-[hsl(var(--foreground))]/60 pb-1.5 group-hover:border-[hsl(var(--foreground))] transition-colors">
