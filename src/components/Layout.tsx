@@ -202,7 +202,7 @@ export default function Layout() {
                 </li>
                 <li className="flex items-start gap-2 text-white/70 text-sm">
                   <MapPin size={14} className="mt-0.5 shrink-0" />
-                  <span>129346, г. Москва, ул. 1-я Напрудная, д. 9, кв. 131</span>
+                  <span>Осташковское шоссе, 59, деревня Бородино, городской округ Мытищи, Московская область, 141031</span>
                 </li>
               </ul>
             </div>
