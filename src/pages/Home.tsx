@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -89,7 +90,7 @@ const CARDS = [
   },
 ];
 
-// Компонент изображения карточки с обработкой ошибки загрузки
+// Компонент изображения карточки
 function CardImage({
   src,
   title,
@@ -101,7 +102,7 @@ function CardImage({
 
   return (
     <div className="h-44 md:h-56 overflow-hidden">
-      {src && !imageError ? (
+      {src && !imageError && (
         <img
           src={src}
           alt={title}
@@ -110,10 +111,6 @@ function CardImage({
           onError={() => setImageError(true)}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
-      ) : (
-        <div className="w-full h-full bg-[hsl(var(--muted))] flex items-center justify-center text-sm text-[hsl(var(--muted-foreground))]">
-          Фото скоро появится
-        </div>
       )}
     </div>
   );
