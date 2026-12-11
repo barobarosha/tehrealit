@@ -47,7 +47,7 @@ const CARDS = [
   { title: 'Доборные элементы', image: img('dobor.jpg'), link: '/dobornye-elementy' },
   { title: 'Фасадные Кассеты', image: img('kassety.jpg'), link: '/fasadnye-kassety' },
   { title: 'Корзины для кондиционеров', image: img('korziny.jpeg'), link: '/korziny-dlya-kondicionerov' },
-  { title: 'Профиль фасадный', image: '', link: '/profil-fasadny' },
+  { title: 'Профиль фасадный', image: img('Profil_main.jpeg'), link: '/profil-fasadny' },
   { title: 'Порошковая Покраска', image: img('pokraska.jpg'), link: '/poroshkovaya-pokraska' },
   { title: 'Монтажные работы', image: import.meta.env.BASE_URL + 'images/montazh/montaj_3.JPG', link: '/montazhnye-raboty' },
 ];
