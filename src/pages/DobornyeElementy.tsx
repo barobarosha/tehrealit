@@ -24,7 +24,6 @@ export default function DobornyeElementy() {
   const card: CardData = siteData.dobornyeElementy.card;
   const [thickness, setThickness] = useState(card.thicknesses[0]);
   const [size, setSize] = useState(card.sizes[0]);
-  const [detailsOpen, setDetailsOpen] = useState(false);
   const [slide, setSlide] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -155,8 +154,8 @@ export default function DobornyeElementy() {
                 </div>
               </div>
 
-              {/* Details (expandable) */}
-              {detailsOpen && (
+              {/* Описание */}
+              {(
                 <div className="text-sm text-[hsl(var(--muted-foreground))] border-t border-[hsl(var(--border))] mt-4 pt-3">
                   Материал — оцинкованная сталь, толщина {thickness} мм, стандартная длина {size}.
                   Порошковая окраска в любой цвет по каталогу RAL. Срок изготовления — от 5 рабочих дней.
@@ -165,12 +164,6 @@ export default function DobornyeElementy() {
 
               {/* Кнопки */}
               <div className="mt-4 flex flex-wrap gap-2">
-                <button
-                  onClick={() => setDetailsOpen(!detailsOpen)}
-                  className="bg-white border border-[hsl(var(--border))] text-[hsl(var(--foreground))] px-5 py-2.5 text-sm font-medium tracking-wide rounded hover:bg-[hsl(var(--muted))] transition-colors"
-                >
-                  ПОДРОБНЕЕ
-                </button>
                 <button
                   onClick={() => setModalOpen(true)}
                   className="bg-white border border-[hsl(var(--foreground))]/40 text-[hsl(var(--foreground))] px-5 py-2.5 text-sm font-semibold tracking-wide rounded hover:border-[hsl(var(--foreground))] transition-colors"

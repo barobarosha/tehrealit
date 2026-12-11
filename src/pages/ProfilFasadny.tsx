@@ -10,7 +10,7 @@ const CARDS = [
     length: '2500 мм',
     thickness: '1 мм',
     price: '400 р./шт',
-    image: '',
+    image: import.meta.env.BASE_URL + 'images/profil/P_obraz.jpg',
   },
   {
     name: 'Профиль Г-образный',
@@ -18,15 +18,7 @@ const CARDS = [
     length: '2500 мм',
     thickness: '1 мм',
     price: '350 р./шт',
-    image: '',
-  },
-  {
-    name: 'Профиль Г-образный',
-    size: '50-70 мм',
-    length: '2500 мм',
-    thickness: '1 мм',
-    price: '400 р./шт',
-    image: '',
+    image: import.meta.env.BASE_URL + 'images/profil/L_obraz.png',
   },
 ];
 

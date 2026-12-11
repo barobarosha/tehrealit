@@ -215,6 +215,7 @@ export default function Layout() {
               </div>
               <p className="text-white/50 text-xs">
                 ООО «Техреалит». Все права защищены.
+                <p>Разработка сайтов <a href="https://baroshacode.ru/">barobarosha</a></p>
               </p>
             </div>
           </div>

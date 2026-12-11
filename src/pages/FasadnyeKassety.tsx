@@ -72,7 +72,6 @@ function SquareList({ items }: { items: string[] }) {
 function CassetteCard({ card, onOrder }: { card: CatalogCard; onOrder: () => void }) {
   const [thickness, setThickness] = useState(card.thicknesses[0]);
   const [size, setSize] = useState(card.sizes[0]);
-  const [detailsOpen, setDetailsOpen] = useState(false);
 
   // Цена зависит от выбранной толщины металла
   const price = card.prices[thickness] ?? card.prices[card.thicknesses[0]];
@@ -145,8 +144,8 @@ function CassetteCard({ card, onOrder }: { card: CatalogCard; onOrder: () => voi
           </div>
         </div>
 
-        {/* Details (expandable) */}
-        {detailsOpen && (
+        {/* Описание */}
+        {(
           <div className="text-sm text-[hsl(var(--muted-foreground))] border-t border-[hsl(var(--border))] mt-4 pt-3">
             Материал — оцинкованная сталь, толщина {thickness} мм, размер {size}. Порошковая окраска
             в любой цвет по каталогу RAL. Срок изготовления — от 5 рабочих дней. Действует система
@@ -156,12 +155,6 @@ function CassetteCard({ card, onOrder }: { card: CatalogCard; onOrder: () => voi
 
         {/* Кнопки */}
         <div className="mt-4 flex flex-wrap gap-2">
-          <button
-            onClick={() => setDetailsOpen(!detailsOpen)}
-            className="bg-white border border-[hsl(var(--border))] text-[hsl(var(--foreground))] px-5 py-2.5 text-sm font-medium tracking-wide rounded hover:bg-[hsl(var(--muted))] transition-colors"
-          >
-            ПОДРОБНЕЕ
-          </button>
           <button
             onClick={onOrder}
             className="bg-white border border-[hsl(var(--foreground))]/40 text-[hsl(var(--foreground))] px-5 py-2.5 text-sm font-semibold tracking-wide rounded hover:border-[hsl(var(--foreground))] transition-colors"

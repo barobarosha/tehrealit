@@ -1,10 +1,17 @@
 import { useState } from 'react';
-import { Check, ChevronLeft, ChevronRight, Ruler } from 'lucide-react';
+import { Check, Ruler } from 'lucide-react';
 import { siteData } from '../data/content';
 import ContactModal from '../components/ContactModal';
+import Lightbox from '../components/Lightbox';
 import Recommendations from '../components/Recommendations';
 
 const formatPrice = (value: number) => `${value.toLocaleString('ru-RU')} р.`;
+
+// Примеры работ (фото корзин)
+const EXAMPLES = [2, 3].map((n) => ({
+  src: import.meta.env.BASE_URL + `images/korziny/Korzina_${n}.JPG`,
+  alt: `Корзина для кондиционера — пример работ ${n - 1}`,
+}));
 
 type CardData = {
   name: string;
@@ -15,11 +22,8 @@ type CardData = {
 
 export default function KorzinyDlyaKondicionerov() {
   const card: CardData = siteData.korziny.card;
-  const [slide, setSlide] = useState(0);
-  const [detailsOpen, setDetailsOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const prevSlide = () => setSlide((s) => (s - 1 + card.images.length) % card.images.length);
-  const nextSlide = () => setSlide((s) => (s + 1) % card.images.length);
+  const [lightbox, setLightbox] = useState<{ images: { src: string; alt: string }[]; index: number } | null>(null);
 
   return (
     <>
@@ -36,43 +40,21 @@ export default function KorzinyDlyaKondicionerov() {
         {/* Карточка товара */}
         <div className="max-w-5xl mx-auto">
           <div className="bg-white border border-[hsl(var(--border))] rounded-lg overflow-hidden flex flex-col md:flex-row">
-            {/* Карусель фото слева */}
-            <div className="md:w-2/5 lg:w-1/3 shrink-0 bg-[hsl(var(--muted))] flex flex-col">
-              <div className="relative flex-1">
+            {/* Фото слева (клик — полный размер) */}
+            <div className="md:w-2/5 lg:w-1/3 shrink-0 bg-[hsl(var(--muted))]">
+              <button
+                onClick={() => setLightbox({ images: card.images.map((src) => ({ src, alt: card.name })), index: 0 })}
+                aria-label="Открыть фото в полном размере"
+                className="block w-full h-full cursor-zoom-in"
+              >
                 <img
-                  src={card.images[slide]}
+                  src={card.images[0]}
                   alt={card.name}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover aspect-square md:aspect-auto"
                 />
-                <button
-                  onClick={prevSlide}
-                  aria-label="Предыдущее фото"
-                  className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/90 border border-[hsl(var(--border))] rounded-full flex items-center justify-center hover:border-[hsl(var(--foreground))]/40 transition-colors"
-                >
-                  <ChevronLeft size={16} />
-                </button>
-                <button
-                  onClick={nextSlide}
-                  aria-label="Следующее фото"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white/90 border border-[hsl(var(--border))] rounded-full flex items-center justify-center hover:border-[hsl(var(--foreground))]/40 transition-colors"
-                >
-                  <ChevronRight size={16} />
-                </button>
-              </div>
-              <div className="flex justify-center gap-1.5 py-3">
-                {card.images.map((img, i) => (
-                  <button
-                    key={img}
-                    onClick={() => setSlide(i)}
-                    aria-label={`Фото ${i + 1}`}
-                    className={`w-2 h-2 rounded-full transition-colors ${
-                      i === slide ? 'bg-[hsl(var(--foreground))]' : 'bg-[hsl(var(--border))] hover:bg-[hsl(var(--foreground))]/40'
-                    }`}
-                  />
-                ))}
-              </div>
+              </button>
             </div>
 
             {/* Контент справа */}
@@ -86,22 +68,14 @@ export default function KorzinyDlyaKondicionerov() {
 
               <p className="text-sm text-[hsl(var(--muted-foreground))] mb-4">Размеры: {card.dims}</p>
 
-              {detailsOpen && (
-                <div className="text-sm text-[hsl(var(--muted-foreground))] border-t border-[hsl(var(--border))] mt-1 pt-3 mb-3">
-                  Корзина изготовлена из оцинкованной стали с перфорацией для вентиляции наружного блока.
-                  Скрывает кондиционер, защищает от осадков и механических повреждений. Порошковая окраска
-                  в любой цвет по каталогу RAL — в тон фасада. Съёмная панель для обслуживания оборудования.
-                  Срок изготовления — от 5 рабочих дней.
-                </div>
-              )}
+              <div className="text-sm text-[hsl(var(--muted-foreground))] border-t border-[hsl(var(--border))] pt-3">
+                Корзина изготовлена из оцинкованной стали с перфорацией для вентиляции наружного блока.
+                Скрывает кондиционер, защищает от осадков и механических повреждений. Порошковая окраска
+                в любой цвет по каталогу RAL — в тон фасада. Съёмная панель для обслуживания оборудования.
+                Срок изготовления — от 5 рабочих дней.
+              </div>
 
-              <div className="mt-auto flex flex-wrap gap-2 pt-2">
-                <button
-                  onClick={() => setDetailsOpen(!detailsOpen)}
-                  className="bg-white border border-[hsl(var(--border))] text-[hsl(var(--foreground))] px-5 py-2.5 text-sm font-medium tracking-wide rounded hover:bg-[hsl(var(--muted))] transition-colors"
-                >
-                  ПОДРОБНЕЕ
-                </button>
+              <div className="mt-4 flex flex-wrap gap-2">
                 <button
                   onClick={() => setModalOpen(true)}
                   className="bg-white border border-[hsl(var(--foreground))]/40 text-[hsl(var(--foreground))] px-5 py-2.5 text-sm font-semibold tracking-wide rounded hover:border-[hsl(var(--foreground))] transition-colors"
@@ -112,6 +86,29 @@ export default function KorzinyDlyaKondicionerov() {
             </div>
           </div>
         </div>
+
+        {/* Примеры работ */}
+        <section className="max-w-5xl mx-auto">
+          <h2 className="font-heading font-bold text-2xl mb-6">Примеры работ</h2>
+          <div className="grid grid-cols-2 gap-4">
+            {EXAMPLES.map((img, i) => (
+              <button
+                key={img.src}
+                onClick={() => setLightbox({ images: EXAMPLES, index: i })}
+                aria-label={`Открыть фото ${i + 1}`}
+                className="overflow-hidden rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--muted))] text-left cursor-zoom-in"
+              >
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full aspect-[4/3] object-cover hover:scale-105 transition-transform duration-500"
+                />
+              </button>
+            ))}
+          </div>
+        </section>
 
         <section>
           <h2 className="font-heading font-bold text-2xl mb-6">Виды корзин</h2>
@@ -167,6 +164,15 @@ export default function KorzinyDlyaKondicionerov() {
           </div>
         </section>
       </div>
+
+      {lightbox !== null && (
+        <Lightbox
+          images={lightbox.images}
+          index={lightbox.index}
+          onClose={() => setLightbox(null)}
+          onIndexChange={(i) => setLightbox({ ...lightbox, index: i })}
+        />
+      )}
 
       <Recommendations exclude="/korziny-dlya-kondicionerov" />
       <ContactModal open={modalOpen} onClose={() => setModalOpen(false)} />
