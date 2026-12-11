@@ -75,7 +75,7 @@ const CARDS = [
   },
   {
     title: 'Профиль фасадный',
-    image: img('profil/Profil_main.jpeg'),
+    image: img('Profil_main.jpeg'),
     link: '/profil-fasadny',
   },
   {
