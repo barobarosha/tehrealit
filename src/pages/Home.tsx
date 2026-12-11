@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 // Путь к картинкам с учётом base сайта (/tehrealit/)
-const img = (name: string) => import.meta.env.BASE_URL + 'images/home/' + name;
+const img = (name: string) =>
+  import.meta.env.BASE_URL + 'images/home/' + name;
 
 // Слайды главного слайдера
 const SLIDES = [
@@ -39,30 +40,103 @@ const SLIDES = [
   },
 ];
 
-// Карточки разделов (как на старом сайте)
+// Карточки разделов
 const CARDS = [
-  { title: 'Наши Контакты', image: img('kontakty.jpg'), link: '/kontakty' },
-  { title: 'Наша Галерея', image: img('galereya.jpg'), link: '/galereya' },
-  { title: 'Профнастил', image: img('profnastil.jpg'), link: '/profnastil' },
-  { title: 'Доборные элементы', image: img('dobor.jpg'), link: '/dobornye-elementy' },
-  { title: 'Фасадные Кассеты', image: img('kassety.jpg'), link: '/fasadnye-kassety' },
-  { title: 'Корзины для кондиционеров', image: img('korziny.jpeg'), link: '/korziny-dlya-kondicionerov' },
-  { title: 'Профиль фасадный', image: img('Profil_main.jpeg'), link: '/profil-fasadny' },
-  { title: 'Порошковая Покраска', image: img('pokraska.jpg'), link: '/poroshkovaya-pokraska' },
-  { title: 'Монтажные работы', image: import.meta.env.BASE_URL + 'images/montazh/montaj_3.JPG', link: '/montazhnye-raboty' },
+  {
+    title: 'Наши Контакты',
+    image: img('kontakty.jpg'),
+    link: '/kontakty',
+  },
+  {
+    title: 'Наша Галерея',
+    image: img('galereya.jpg'),
+    link: '/galereya',
+  },
+  {
+    title: 'Профнастил',
+    image: img('profnastil.jpg'),
+    link: '/profnastil',
+  },
+  {
+    title: 'Доборные элементы',
+    image: img('dobor.jpg'),
+    link: '/dobornye-elementy',
+  },
+  {
+    title: 'Фасадные Кассеты',
+    image: img('kassety.jpg'),
+    link: '/fasadnye-kassety',
+  },
+  {
+    title: 'Корзины для кондиционеров',
+    image: img('korziny.jpeg'),
+    link: '/korziny-dlya-kondicionerov',
+  },
+  {
+    title: 'Профиль фасадный',
+    image: img('Profil_main.jpeg'),
+    link: '/profil-fasadny',
+  },
+  {
+    title: 'Порошковая Покраска',
+    image: img('pokraska.jpg'),
+    link: '/poroshkovaya-pokraska',
+  },
+  {
+    title: 'Монтажные работы',
+    image: import.meta.env.BASE_URL + 'images/montazh/montaj_3.JPG',
+    link: '/montazhnye-raboty',
+  },
 ];
+
+// Компонент изображения карточки с обработкой ошибки загрузки
+function CardImage({
+  src,
+  title,
+}: {
+  src: string;
+  title: string;
+}) {
+  const [imageError, setImageError] = useState(false);
+
+  return (
+    <div className="h-44 md:h-56 overflow-hidden">
+      {src && !imageError ? (
+        <img
+          src={src}
+          alt={title}
+          loading="lazy"
+          decoding="async"
+          onError={() => setImageError(true)}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+      ) : (
+        <div className="w-full h-full bg-[hsl(var(--muted))] flex items-center justify-center text-sm text-[hsl(var(--muted-foreground))]">
+          Фото скоро появится
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function Home() {
   const [slide, setSlide] = useState(0);
 
-  // Автопрокрутка слайдера: смена каждые 6 секунд (таймер сбрасывается при ручном переключении)
+  // Автопрокрутка слайдера: смена каждые 6 секунд
   useEffect(() => {
-    const t = setTimeout(() => setSlide((slide + 1) % SLIDES.length), 6000);
+    const t = setTimeout(
+      () => setSlide((slide + 1) % SLIDES.length),
+      6000
+    );
+
     return () => clearTimeout(t);
   }, [slide]);
 
-  const prevSlide = () => setSlide((slide - 1 + SLIDES.length) % SLIDES.length);
-  const nextSlide = () => setSlide((slide + 1) % SLIDES.length);
+  const prevSlide = () =>
+    setSlide((slide - 1 + SLIDES.length) % SLIDES.length);
+
+  const nextSlide = () =>
+    setSlide((slide + 1) % SLIDES.length);
 
   return (
     <>
@@ -72,16 +146,28 @@ export default function Home() {
           <div
             key={s.link}
             className={`absolute inset-0 transition-opacity duration-700 ${
-              i === slide ? 'opacity-100' : 'opacity-0 pointer-events-none'
+              i === slide
+                ? 'opacity-100'
+                : 'opacity-0 pointer-events-none'
             }`}
           >
-            <img src={s.image} alt={s.title} className="w-full h-full object-cover" />
+            <img
+              src={s.image}
+              alt={s.title}
+              className="w-full h-full object-cover"
+            />
+
             <div className="absolute inset-0 bg-black/30" />
+
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
               <h1 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-white mb-4 drop-shadow-lg">
                 {s.title}
               </h1>
-              <p className="text-white/95 text-lg md:text-xl max-w-2xl mb-8 drop-shadow">{s.text}</p>
+
+              <p className="text-white/95 text-lg md:text-xl max-w-2xl mb-8 drop-shadow">
+                {s.text}
+              </p>
+
               <Link
                 to={s.link}
                 className="inline-flex items-center bg-white text-[hsl(var(--foreground))] px-8 py-3.5 hover:bg-[hsl(var(--muted))] font-heading font-semibold tracking-wide text-lg rounded hover:opacity-90 transition-opacity"
@@ -92,6 +178,7 @@ export default function Home() {
           </div>
         ))}
 
+        {/* Кнопка предыдущего слайда */}
         <button
           onClick={prevSlide}
           aria-label="Предыдущий слайд"
@@ -99,6 +186,8 @@ export default function Home() {
         >
           <ChevronLeft size={24} />
         </button>
+
+        {/* Кнопка следующего слайда */}
         <button
           onClick={nextSlide}
           aria-label="Следующий слайд"
@@ -107,6 +196,7 @@ export default function Home() {
           <ChevronRight size={24} />
         </button>
 
+        {/* Индикаторы слайдов */}
         <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2">
           {SLIDES.map((s, i) => (
             <button
@@ -114,7 +204,9 @@ export default function Home() {
               onClick={() => setSlide(i)}
               aria-label={`Слайд ${i + 1}`}
               className={`h-2.5 rounded-full transition-all ${
-                i === slide ? 'w-7 bg-white' : 'w-2.5 bg-white/50 hover:bg-white/80'
+                i === slide
+                  ? 'w-7 bg-white'
+                  : 'w-2.5 bg-white/50 hover:bg-white/80'
               }`}
             />
           ))}
@@ -130,21 +222,11 @@ export default function Home() {
               to={c.link}
               className="group bg-white border border-[hsl(var(--border))] overflow-hidden hover:shadow-lg transition-shadow"
             >
-              <div className="h-44 md:h-56 overflow-hidden">
-                {c.image ? (
-                  <img
-                    src={c.image}
-                    alt={c.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-[hsl(var(--muted))] flex items-center justify-center text-sm text-[hsl(var(--muted-foreground))]">
-                    Фото скоро появится
-                  </div>
-                )}
-              </div>
+              <CardImage
+                src={c.image}
+                title={c.title}
+              />
+
               <div className="py-4 px-3 text-center">
                 <h3 className="font-heading font-semibold text-base md:text-lg leading-snug group-hover:text-[hsl(var(--tr-accent))] group-hover:underline underline-offset-4 transition-colors">
                   {c.title}
@@ -154,7 +236,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-
     </>
   );
 }
